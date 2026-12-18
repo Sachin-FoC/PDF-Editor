@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDF editor</title>
-<meta name="claude:search" content="A private, in-browser PDF editor for everyday jobs: merge several PDFs, split by page or range, reorder pages by dragging, rotate, delete, duplicate and insert blank pages. A top menu holds save, split, image export, page numbers, watermark, document info and a sign-and-date tool where you draw or type a signature and drag it, a date or text onto any page. Files are processed only in the open tab and are never uploaded or stored. Works like iLovePDF, Smallpdf or a simple e-signature tool.">
+<meta name="claude:search" content="A private PDF toolkit that runs entirely in the browser, laid out like popular online PDF tool sites: a home grid of tools, then a big file picker, a page workspace with an options sidebar and a download screen. Tools include merge, split, organize, rotate, remove and extract pages, compress, crop, JPG to PDF, PDF to JPG, sign, edit with text, images and whiteout, page numbers, watermark and metadata. Files are never uploaded or stored.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--card:light-dark(#f2f2f2,#1a1a1a);--red:#e4002b;--redink:light-dark(#c20025,#ff4d6a)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f8,#0f1115);--surf:light-dark(#fff,#181b22);--ink:light-dark(#1b1e26,#eef0f4);--mute:light-dark(#5d6372,#9aa1b0);--line:light-dark(#e2e4eb,#2a2e38);--pri:light-dark(#1d4ed8,#5b8cff);--prih:light-dark(#163fb5,#7aa2ff);--org:#e5482d;--opt:#16a34a;--cnv:#e08a00;--edt:#d02670;--bad:light-dark(#c62828,#ff6b6b);--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
-button,.btn{font:600 15px/1 Archivo,system-ui,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:0}
-button:hover,.btn:hover{background:var(--card)}button:disabled{opacity:.35;cursor:not-allowed}
-button.go,.btn.go{background:var(--red);border-color:var(--red);color:#fff}button.go:hover,.btn.go:hover{background:#b80023}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select{font:16px Archivo,system-ui,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;border-radius:0}
-input[type=checkbox],input[type=radio]{width:20px;min-height:20px;accent-color:var(--red);margin:0;flex:none}
-input[type=range]{padding:0;border:0;accent-color:var(--red)}input[type=color]{padding:2px;width:60px}
-label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
-.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;font-weight:600;min-height:44px;margin:0}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;letter-spacing:-.01em}
+a{color:var(--pri)}
+button,.btn{text-decoration:none;font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px}
+button:hover,.btn:hover{border-color:var(--mute)}button:disabled{opacity:.4;cursor:not-allowed}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.pri:hover{background:var(--prih);border-color:var(--prih)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+input,select{font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);width:100%;border-radius:10px}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--pri);margin:0;flex:none}
+input[type=range]{padding:0;border:0;accent-color:var(--pri);background:none}input[type=color]{padding:3px;width:64px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;min-height:44px;margin:6px 0 0}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -31,219 +31,222 @@ label{display:block;font-size:14px;color:var(--mute);margin:0 0 4px}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:#111;color:#fff;border-top:6px solid var(--red)}
-.nav{max-width:1240px;margin:0 auto;padding:0 16px;display:flex;align-items:stretch;gap:20px}
-.nav h1{font-size:24px;display:flex;align-items:center;white-space:nowrap;padding:10px 0}
-.tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
-.tabs button{background:none;color:#fff;border:0;border-bottom:4px solid transparent;font-size:15px;padding:0 13px;min-height:54px;white-space:nowrap;flex:none}
-.tabs button:hover{background:#262626}
-.tabs button[aria-expanded=true]{border-bottom-color:var(--red);background:#262626}
-.tabs b{background:var(--red);color:#fff;font-size:11px;padding:2px 5px;margin-left:2px}
-.navr{display:flex;align-items:center;gap:14px;flex:none}.priv{font-size:13px;color:#cfcfcf;white-space:nowrap}
-#dl-main{min-height:40px}#dl-main:disabled{opacity:.45}
-@media(max-width:1180px){.priv{display:none}}
-@media(max-width:640px){.nav{flex-wrap:wrap;gap:0;justify-content:space-between}.nav h1{font-size:20px;padding:10px 0 0}.navr{padding-top:8px}.tabs{flex-basis:100%;margin:0 -16px;padding:0 6px}}
-#panel{background:var(--card);border-bottom:3px solid var(--ink);color:var(--ink)}
-#panel>section{max-width:1240px;margin:0 auto;padding:18px 16px 20px}
-.pg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px;align-items:end}
-.phd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.phd h2{font-size:22px}
-.phd button{min-height:40px;border:0;background:none;font-size:22px;padding:0 10px}
-fieldset{border:0;padding:0;margin:0}
-#msg{max-width:1240px;margin:0 auto;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px}
-#msg.err{color:var(--redink)}
+.hdr{position:sticky;top:0;z-index:30;background:var(--surf);box-shadow:0 1px 0 var(--line)}
+.hdr>div{max-width:1400px;margin:0 auto;padding:0 16px;height:64px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{flex:none}
+.hnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.hnav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.01em;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.hnav a:hover,.hnav a.on{background:var(--bg);color:var(--pri)}
+.safe{font-size:13px;font-weight:600;color:var(--opt);display:flex;gap:6px;align-items:center;white-space:nowrap}
+@media(max-width:1000px){.safe{display:none}}
+@media(max-width:640px){.hdr>div{gap:10px}.logo span{display:none}}
 </style>
-<div class="top">
-  <nav class="nav" aria-label="Tools">
-    <h1>PDF editor</h1>
-    <div class="tabs" role="tablist">
-      <button type="button" data-tab="save" aria-expanded="false">Download</button>
-      <button type="button" data-tab="split" aria-expanded="false">Split</button>
-      <button type="button" data-tab="sign" aria-expanded="false">Sign &amp; date</button>
-      <button type="button" data-tab="num" aria-expanded="false">Page numbers <b id="num-badge" hidden>On</b></button>
-      <button type="button" data-tab="wm" aria-expanded="false">Watermark <b id="wm-badge" hidden>On</b></button>
-      <button type="button" data-tab="img" aria-expanded="false">To images</button>
-      <button type="button" data-tab="info" aria-expanded="false">Document info</button>
-    </div>
-    <div class="navr"><span class="priv">Private · nothing stored</span><button id="dl-main" class="go" type="button" disabled>Download PDF</button></div>
+<header class="hdr"><div>
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="2" width="22" height="28" rx="4" fill="#1d4ed8"/><rect x="9" y="6" width="22" height="26" rx="4" fill="#e5482d"/><path d="M14 15h12M14 20h12M14 25h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span>PDF editor</span></a>
+  <nav class="hnav" aria-label="Popular tools">
+    <a href="#merge">Merge PDF</a><a href="#split">Split PDF</a><a href="#compress">Compress PDF</a><a href="#sign">Sign PDF</a><a href="#edit">Edit PDF</a><a href="#pdf-to-jpg">Convert</a><a href="#">All tools</a>
   </nav>
-  <div id="panel" hidden>
-    <section data-p="save">
-      <div class="phd"><h2>Download</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <div><label for="fname">File name</label><input id="fname" value="edited" autocomplete="off"></div>
-        <button id="save-all" class="go" type="button">Download PDF</button>
-        <button id="save-sel" type="button">Download selected pages</button>
-      </div>
-      <p class="note">Downloading all pages from several files merges them in board order. Page numbers, watermark, signatures and document info go into every download.</p>
-    </section>
-    <section data-p="split">
-      <div class="phd"><h2>Split</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <fieldset>
-          <legend class="vh">Split mode</legend>
-          <label class="chk"><input type="radio" name="sm" value="each" checked> Every page on its own</label>
-          <label class="chk"><input type="radio" name="sm" value="n"> Every <input id="sp-n" type="number" min="1" value="2" style="width:70px;min-height:36px" aria-label="Pages per file"> pages</label>
-          <label class="chk"><input type="radio" name="sm" value="r"> By ranges</label>
-        </fieldset>
-        <div><label for="sp-r">Ranges</label><input id="sp-r" placeholder="e.g. 1-3, 4, 7-9" autocomplete="off"></div>
-        <button id="split" type="button" class="go">Split and download</button>
-      </div>
-      <p class="note">Page numbers follow the board order. Each range becomes one PDF.</p>
-    </section>
-    <section data-p="sign">
-      <div class="phd"><h2>Sign &amp; date</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <p style="margin:0">Open a page, draw or type your signature, then drag it, today’s date or any text into place. You can also press <strong>✎</strong> on any page.</p>
-        <button id="sign-open" class="go" type="button">Sign selected page</button>
-      </div>
-      <p class="note">Your signature is kept only while this tab is open.</p>
-    </section>
-    <section data-p="num">
-      <div class="phd"><h2>Page numbers</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <label class="chk"><input type="checkbox" id="num-on"> Add page numbers</label>
-        <div><label for="num-pos">Position</label><select id="num-pos"><option value="bc">Bottom centre</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top centre</option><option value="tr">Top right</option></select></div>
-        <div><label for="num-fmt">Style</label><select id="num-fmt"><option value="{n}">1</option><option value="{n} / {t}">1 / 9</option><option value="Page {n} of {t}">Page 1 of 9</option><option value="- {n} -">- 1 -</option></select></div>
-        <div><label for="num-start">Start at</label><input id="num-start" type="number" value="1" min="0"></div>
-        <div><label for="num-size">Size (pt)</label><input id="num-size" type="number" value="11" min="6" max="48"></div>
-      </div>
-    </section>
-    <section data-p="wm">
-      <div class="phd"><h2>Watermark</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <label class="chk"><input type="checkbox" id="wm-on"> Add text watermark</label>
-        <div><label for="wm-text">Text</label><input id="wm-text" value="CONFIDENTIAL" autocomplete="off"></div>
-        <div><label for="wm-ang">Angle</label><select id="wm-ang"><option value="45">Diagonal</option><option value="0">Horizontal</option></select></div>
-        <div><label for="wm-col">Colour</label><input id="wm-col" type="color" value="#e4002b"></div>
-        <div><label for="wm-size">Size <span id="wm-size-v">60</span> pt</label><input id="wm-size" type="range" min="20" max="140" value="60"></div>
-        <div><label for="wm-op">Opacity <span id="wm-op-v">20</span>%</label><input id="wm-op" type="range" min="5" max="80" value="20"></div>
-      </div>
-      <p class="note">Uses a standard Latin font, so stick to basic characters.</p>
-    </section>
-    <section data-p="img">
-      <div class="phd"><h2>Convert to images</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <div><label for="img-fmt">Format</label><select id="img-fmt"><option value="png">PNG</option><option value="jpg">JPG</option></select></div>
-        <div><label for="img-dpi">Quality</label><select id="img-dpi"><option value="96">Screen (96 dpi)</option><option value="150" selected>Standard (150 dpi)</option><option value="300">Print (300 dpi)</option></select></div>
-        <button id="imgs" type="button" class="go">Download as images</button>
-      </div>
-    </section>
-    <section data-p="info">
-      <div class="phd"><h2>Document info</h2><button type="button" class="x" aria-label="Close panel">✕</button></div>
-      <div class="pg2">
-        <div><label for="m-title">Title</label><input id="m-title" autocomplete="off"></div>
-        <div><label for="m-author">Author</label><input id="m-author" autocomplete="off"></div>
-        <div><label for="m-subject">Subject</label><input id="m-subject" autocomplete="off"></div>
-        <div><label for="m-kw">Keywords</label><input id="m-kw" placeholder="comma, separated" autocomplete="off"></div>
-      </div>
-      <p class="note">Saved files carry only what you enter here; old metadata is dropped.</p>
-    </section>
-  </div>
-</div>
-<div id="msg" role="status" aria-live="polite">Add files to begin.</div>
+  <div class="safe"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l6 2.5v4C14 11 11.5 14 8 15 4.5 14 2 11 2 7.5v-4z" fill="currentColor"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>Files never leave this device</div>
+</div></header>
 
 <style>
-main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
-#drop{border:3px dashed var(--line);min-height:62vh;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:32px 16px;background:var(--card)}
-#drop.hot,#board.hot{border-color:var(--red);background:light-dark(#fff0f3,#2a0a10)}
-#drop h2{font-size:clamp(30px,5vw,48px)}
-#drop p{margin:0;color:var(--mute);max-width:56ch}
-.big{font-size:72px;font-weight:800;font-stretch:125%;line-height:1;color:var(--red)}
-.feat{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;font-weight:600;margin-top:6px}
-#board{border:3px solid transparent}
-.bar{background:var(--bg);padding:4px 0 10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
-.bar button,.bar .btn{padding:0 11px;font-size:14px}
-.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
-#grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-.pg{background:var(--card);border:2px solid transparent;position:relative;cursor:pointer;user-select:none}
-.pg.on{border-color:var(--red)}
-.pg.drag{opacity:.4}.pg.before{box-shadow:-6px 0 0 var(--red)}.pg.after{box-shadow:6px 0 0 var(--red)}
-.sh{position:relative;aspect-ratio:1;margin:10px}
-.pv{position:absolute;left:50%;top:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
-.pv img{width:100%;height:100%;display:block}.pv img.pic{object-fit:contain;padding:4.7%}
-.ov{position:absolute;container-type:size;pointer-events:none}
-.mk{position:absolute}
-.mk img{width:100%;height:100%;display:block;pointer-events:none}
-.mk span{position:absolute;left:0;bottom:.13em;line-height:1;white-space:nowrap;font-family:Helvetica,Arial,sans-serif}
-.no{position:absolute;left:0;top:0;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;padding:3px 8px;z-index:2}
-.pg.on .no{background:var(--red);color:#fff}
-.nm{font-size:13px;color:var(--mute);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ft{display:flex;border-top:1px solid var(--line);margin-top:6px}
-.ft button{flex:1;border:0;background:none;padding:0;font-size:18px;min-height:44px}
-.ft button:hover{background:var(--line)}
-.ft button+button{border-left:1px solid var(--line)}
+#home{max-width:1400px;margin:0 auto;padding:44px 16px 64px}
+.hero{text-align:center;max-width:820px;margin:0 auto 26px}
+.hero h1{font-size:clamp(32px,4.6vw,48px)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 30px}
+.chips button{border-radius:999px;font-size:15px;padding:0 18px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tc{display:block;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:24px 22px;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .15s,box-shadow .15s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(16,24,40,.12)}
+.tc h3{font-size:20px;margin:16px 0 6px}
+.tc p{margin:0;font-size:15px;color:var(--mute)}
+.ico{display:block}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:44px}
+.trust div{border-top:3px solid var(--ink);padding-top:12px}
+.trust b{display:block;font-size:17px;margin-bottom:4px}
+.trust span{color:var(--mute);font-size:15px}
 </style>
-<main>
-  <input type="file" id="file" class="vh" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif,image/bmp" multiple>
-  <div id="drop">
-    <div class="big">PDF</div>
-    <h2>Drop PDFs or images here</h2>
-    <p>Every page lands on one board, ready to arrange. When you’re done, press Download PDF.</p>
-    <div class="row" style="justify-content:center">
-      <label for="file" class="btn go">Choose files</label>
-      <button id="sample" type="button">Try a sample</button>
-    </div>
-    <div class="feat"><span>Merge</span><span>Split</span><span>Reorder</span><span>Rotate</span><span>Sign &amp; date</span><span>Page numbers</span><span>Watermark</span><span>Images ↔ PDF</span></div>
+<main id="home">
+  <div class="hero">
+    <h1>Every PDF job, done right in your browser</h1>
+    <p>Merge, split, compress, convert, sign and edit PDFs in a few clicks. Your files are processed on this device and are never uploaded.</p>
   </div>
-
-  <div id="board" hidden>
-    <div class="bar">
-      <div class="row">
-        <button id="dl-bar" class="go" type="button">Download PDF</button>
-        <label for="file" class="btn">+ Add files</label>
-        <button id="all" type="button">Select all</button>
-        <button data-t="rl" type="button" title="Rotate selected left">↺ Left</button>
-        <button data-t="rr" type="button" title="Rotate selected right">↻ Right</button>
-        <button data-t="ml" type="button" title="Move selected earlier">← Earlier</button>
-        <button data-t="mr" type="button" title="Move selected later">Later →</button>
-        <button data-t="dup" type="button">Duplicate</button>
-        <button data-t="del" type="button">Delete</button>
-        <button id="blank" type="button">+ Blank page</button>
-        <button id="rev" type="button">Reverse</button>
-        <button id="undo" type="button">Undo</button>
-        <button id="clear" type="button">Clear all</button>
-      </div>
-      <div class="info"><span id="count"></span><span>Click to select · Shift-click for a range · Drag to reorder · ✎ to sign</span></div>
-    </div>
-    <ol id="grid"></ol>
+  <div class="chips" role="group" aria-label="Filter tools">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" data-cat="org" aria-pressed="false">Organize PDF</button>
+    <button type="button" data-cat="opt" aria-pressed="false">Optimize PDF</button>
+    <button type="button" data-cat="cnv" aria-pressed="false">Convert PDF</button>
+    <button type="button" data-cat="edt" aria-pressed="false">Edit &amp; sign</button>
+  </div>
+  <div class="tools" id="tools"></div>
+  <div class="trust">
+    <div><b>Private by design</b><span>Everything runs in this tab. Nothing is uploaded, and closing the tab erases it all.</span></div>
+    <div><b>Chain your tools</b><span>Finish one job and send the result straight into the next tool — sign, then compress, then number.</span></div>
+    <div><b>Batch friendly</b><span>Compress or relabel many PDFs at once, and get them back together in one .zip.</span></div>
   </div>
 </main>
 
 <style>
-#ed{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
-.ehd{background:#111;color:#fff;border-top:6px solid var(--red);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.ehd h2{font-size:22px}
-.ehd button{border-color:#fff;background:#111;color:#fff}.ehd button.go{border-color:var(--red);background:var(--red)}
-.ebody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
-.stage{background:var(--card);overflow:auto;padding:20px;display:grid;place-items:center;gap:8px;align-content:center}
-#ed-page{position:relative;aspect-ratio:var(--a,.707);width:min(100%,calc((100vh - 150px) * var(--a,.707)));background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+#tool{min-height:calc(100vh - 64px)}
+.start{max-width:860px;margin:0 auto;padding:64px 16px;text-align:center;display:grid;justify-items:center;gap:16px}
+.start h1{font-size:clamp(32px,4.6vw,46px)}
+.start p{font-size:19px;color:var(--mute);margin:0;max-width:640px}
+.pick{font-size:21px;min-height:76px;padding:0 44px;border-radius:14px;margin-top:14px;box-shadow:0 8px 22px rgba(29,78,216,.28)}
+.start small{color:var(--mute);font-size:15px}
+.start .linkb{border:0;background:none;color:var(--pri);font-weight:700;min-height:36px;text-decoration:underline}
+#tool.hot .start,#tool.hot .wmain{outline:3px dashed var(--pri);outline-offset:-10px;border-radius:14px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 64px)}
+.wmain{padding:20px 22px 40px}
+.wbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.wbar .sp{flex:1}
+.wbar button,.wbar .btn{min-height:40px;font-size:14px;padding:0 12px}
+.wcount{font-size:14px;color:var(--mute);font-weight:600}
+.side{background:var(--surf);border-left:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:64px;height:calc(100vh - 64px)}
+.side h2{font-size:24px;padding:22px 22px 0}
+#opts{flex:1;overflow:auto;padding:4px 22px 20px}
+.act{padding:16px 22px 20px;border-top:1px solid var(--line)}
+.act button{width:100%;min-height:60px;font-size:19px;border-radius:12px}
+#info{font-size:14px;color:var(--mute);margin:0 0 10px;min-height:20px}
+#info.err{color:var(--bad);font-weight:600}
+@media(max-width:900px){.work{grid-template-columns:1fr}.side{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}.act{position:sticky;bottom:0;background:var(--surf)}}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;font-size:14px;min-height:40px;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--surf);box-shadow:var(--sh);color:var(--pri)}
+.opt-card{display:grid;gap:8px}
+.lv{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;min-height:0;width:100%;line-height:1.3}
+.lv small{font-weight:500;color:var(--mute)}
+.lv[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.posg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:180px}
+.posg button{min-height:40px;padding:0;font-size:18px}
+.posg button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+</style>
+<style>
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:var(--surf);border:2px solid transparent;border-radius:12px;box-shadow:var(--sh);position:relative;user-select:none}
+.card.click{cursor:pointer}
+.card.on{border-color:var(--pri)}
+.card.del .sh::after{content:"";position:absolute;inset:0;background:rgba(198,40,40,.18);border-radius:6px}
+.card.del .no{background:var(--bad)}
+.card.drag{opacity:.4}.card.before{box-shadow:-6px 0 0 var(--pri)}.card.after{box-shadow:6px 0 0 var(--pri)}
+.sh{position:relative;aspect-ratio:1;margin:12px 12px 6px}
+.pv{position:absolute;left:50%;top:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.22);transition:transform .2s}
+.pv img{width:100%;height:100%;display:block}.pv img.pic{object-fit:contain;padding:4.7%}
+.ov{position:absolute;container-type:size;pointer-events:none;overflow:hidden}
+.mk{position:absolute}
+.mk img{width:100%;height:100%;display:block;pointer-events:none}
+.mk span{position:absolute;left:0;bottom:.13em;line-height:1;white-space:nowrap;font-family:Helvetica,Arial,sans-serif}
+.pn,.wmk{position:absolute;white-space:nowrap;font:700 10px/1 Helvetica,Arial,sans-serif;color:#1f1f1f}
+.wmk{transform-origin:center}
+.cropb{position:absolute;outline:2px dashed #fff;box-shadow:0 0 0 999px rgba(0,0,0,.5)}
+.no{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);font-weight:800;font-size:12px;padding:2px 8px;border-radius:6px;z-index:2}
+.card.on .no{background:var(--pri);color:#fff}
+.tag{position:absolute;right:8px;top:8px;z-index:2;font-size:12px;font-weight:700;color:#fff;padding:2px 8px;border-radius:6px}
+.nm{font-size:13px;font-weight:600;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--mute);padding:0 12px 8px}
+.ft{display:flex;border-top:1px solid var(--line)}
+.ft button{flex:1;border:0;border-radius:0;background:none;padding:0;font-size:18px;min-height:42px}
+.ft button:hover{background:var(--bg)}
+.ft button+button{border-left:1px solid var(--line)}
+.ft button:first-child{border-bottom-left-radius:10px}.ft button:last-child{border-bottom-right-radius:10px}
+.files .sh{aspect-ratio:.85}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wmain{padding:14px}.sh{margin:10px 8px 4px}.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tc{padding:16px 14px}.tc h3{font-size:17px;margin-top:10px}.tc p{font-size:13px}}
+</style>
+<style>
+.done{max-width:860px;margin:0 auto;padding:56px 16px 64px;text-align:center}
+.done h1{font-size:clamp(30px,4.2vw,42px)}
+.done>p{font-size:18px;color:var(--mute);margin:12px 0 0}
+.dlb{font-size:22px;min-height:76px;padding:0 48px;border-radius:14px;margin:26px 0 8px;box-shadow:0 8px 22px rgba(29,78,216,.28)}
+.flist{list-style:none;margin:20px auto 0;padding:0;max-width:560px;text-align:left;display:grid;gap:8px}
+.flist li{display:flex;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}
+.flist span{flex:1;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist small{color:var(--mute);font-weight:500}
+.flist button{min-height:38px;font-size:14px}
+.cont{margin-top:40px;border-top:1px solid var(--line);padding-top:26px}
+.cont h2{font-size:20px;margin-bottom:14px}
+.cgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.cgrid a{display:flex;align-items:center;gap:8px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:6px 14px 6px 6px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.cgrid a:hover{border-color:var(--pri)}
+.again{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.saved{display:inline-block;background:light-dark(#e8f6ee,#0f2a1b);color:var(--opt);font-weight:800;border-radius:8px;padding:4px 12px;margin-top:12px}
+</style>
+<section id="tool" hidden>
+  <input type="file" id="file" class="vh" multiple>
+  <div class="start" id="st">
+    <div id="st-ico"></div>
+    <h1 id="st-h"></h1>
+    <p id="st-p"></p>
+    <label for="file" class="btn pri pick" id="st-btn">Select PDF files</label>
+    <small>or drop files here</small>
+    <button type="button" class="linkb" id="sample">Try it with a sample file</button>
+  </div>
+  <div class="work" id="wk" hidden>
+    <div class="wmain">
+      <div class="wbar" id="wbar"></div>
+      <ol class="grid" id="grid"></ol>
+    </div>
+    <aside class="side" aria-label="Options">
+      <h2 id="sd-h"></h2>
+      <div id="opts"></div>
+      <div class="act"><p id="info" role="status" aria-live="polite"></p><button type="button" class="pri" id="go"></button></div>
+    </aside>
+  </div>
+  <div class="done" id="dn" hidden>
+    <h1 id="dn-h"></h1>
+    <p id="dn-p"></p>
+    <div id="dn-saved"></div>
+    <button type="button" class="pri dlb" id="dn-dl">Download</button>
+    <p id="dn-msg" class="note" role="status" aria-live="polite"></p>
+    <ul class="flist" id="dn-list"></ul>
+    <div class="again"><button type="button" id="dn-back">← Back to editing</button><button type="button" id="dn-new">Start over</button><a class="btn" href="#">All tools</a></div>
+    <div class="cont" id="dn-cont"><h2>Continue with this file</h2><div class="cgrid" id="dn-cg"></div></div>
+  </div>
+</section>
+
+<style>
+#ed{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.ehd{background:var(--surf);box-shadow:0 1px 0 var(--line);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ehd h2{font-size:21px}
+.ebody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+.stage{overflow:auto;padding:22px;display:grid;place-items:center;gap:8px;align-content:center}
+#ed-page{position:relative;aspect-ratio:var(--a,.707);width:min(100%,calc((100vh - 150px) * var(--a,.707)));background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 #ed-page>img{width:100%;height:100%;display:block}
-#ed-ov{inset:0;pointer-events:auto;touch-action:none}
-#ed-ov .mk{cursor:move;outline:1px dashed rgba(0,0,0,.35)}
-#ed-ov .mk.on{outline:2px solid var(--red)}
-.hd{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;background:var(--red);border:3px solid #fff;cursor:nwse-resize;display:none}
+#ed-ov{inset:0;pointer-events:auto;touch-action:none;overflow:visible}
+#ed-ov .mk{cursor:move;outline:1px dashed rgba(0,0,0,.4)}
+#ed-ov .mk.on{outline:2px solid var(--pri)}
+.hd{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;background:var(--pri);border:3px solid #fff;border-radius:50%;cursor:nwse-resize;display:none}
 .mk.on .hd{display:block}
-.side{overflow:auto;padding:16px;border-left:2px solid var(--line);display:grid;gap:12px;align-content:start}
-.side h3{font-size:19px;margin-top:6px}
-.seg{display:flex}.seg button{flex:1;font-size:14px}.seg button+button{border-left:0}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#pad{width:100%;aspect-ratio:3;background:#fff;border:2px solid var(--line);touch-action:none;display:block;cursor:crosshair;background-image:linear-gradient(transparent 76%,#ccc 76%,#ccc calc(76% + 1px),transparent calc(76% + 1px))}
+.eside{overflow:auto;padding:16px 18px 24px;background:var(--surf);border-left:1px solid var(--line);display:grid;gap:10px;align-content:start}
+.eside h3{font-size:17px;margin-top:10px}
+#pad{width:100%;aspect-ratio:3;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;display:block;cursor:crosshair;background-image:linear-gradient(transparent 76%,#ccc 76%,#ccc calc(76% + 1px),transparent calc(76% + 1px))}
 #ed-msg{font-size:14px;font-weight:600;min-height:20px;margin:0}
-#ed-msg.err{color:var(--redink)}
-@media(max-width:820px){.ebody{grid-template-columns:1fr;overflow:auto}.stage{overflow:visible;padding:12px}#ed-page{width:100%}.side{border-left:0;border-top:2px solid var(--line);overflow:visible}}
+#ed-msg.err{color:var(--bad)}
+.eside .btn,.eside button{width:100%}
+.eside .row button,.eside .row select{width:auto;flex:1}
+@media(max-width:820px){.ebody{grid-template-columns:1fr;overflow:auto}.stage{overflow:visible;padding:12px}#ed-page{width:100%}.eside{border-left:0;border-top:1px solid var(--line);overflow:visible}}
+#busy{position:fixed;inset:0;z-index:80;background:color-mix(in srgb,var(--bg) 82%,transparent);display:grid;place-items:center}
+#busy div{background:var(--surf);box-shadow:var(--sh);border-radius:16px;padding:26px 30px;width:min(360px,90vw);text-align:center}
+#busy b{display:block;font-size:18px;margin-bottom:14px}
+#busy i{display:block;height:8px;background:var(--bg);border-radius:9px;overflow:hidden}
+#busy i::after{content:"";display:block;height:100%;width:var(--p,30%);background:var(--pri);border-radius:9px;transition:width .2s}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;max-width:min(560px,92vw);box-shadow:var(--sh)}
+#toast.err{background:var(--bad);color:#fff}
 </style>
 <div id="ed" role="dialog" aria-modal="true" aria-labelledby="ed-t" hidden>
   <div class="ehd">
     <h2 id="ed-t">Sign page</h2>
-    <div class="row"><button id="ed-cancel" type="button">Cancel</button><button id="ed-done" class="go" type="button">Done</button></div>
+    <div class="row"><button id="ed-cancel" type="button">Cancel</button><button id="ed-done" class="pri" type="button">Apply</button></div>
   </div>
   <div class="ebody">
     <div class="stage">
       <div id="ed-page"><img id="ed-img" alt="Page preview"><div id="ed-ov" class="ov"></div></div>
-      <p class="note">Drag items to move · red corner resizes · Delete key removes</p>
+      <p class="note">Drag items to move · blue dot resizes · arrow keys nudge · Delete removes</p>
     </div>
-    <div class="side">
+    <div class="eside">
       <p id="ed-msg" role="status" aria-live="polite"></p>
       <h3>Signature</h3>
       <div class="seg" role="group" aria-label="Signature mode"><button id="m-draw" type="button" aria-pressed="true">Draw</button><button id="m-type" type="button" aria-pressed="false">Type</button></div>
@@ -253,23 +256,28 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
         <select id="sig-font" aria-label="Signature style" style="flex:1 1 120px"><option value="Great Vibes">Elegant</option><option value="Dancing Script">Flowing</option><option value="Caveat">Handwritten</option></select>
       </div>
       <div class="row">
-        <select id="ink" aria-label="Ink colour" style="flex:1"><option value="#111111">Black ink</option><option value="#1a3fb0">Blue ink</option></select>
+        <select id="ink" aria-label="Ink colour"><option value="#111111">Black ink</option><option value="#1a3fb0">Blue ink</option><option value="#c62828">Red ink</option></select>
         <button id="pad-clear" type="button">Clear</button>
       </div>
-      <button id="add-sig" class="go" type="button">Add signature to page</button>
+      <button id="add-sig" class="pri" type="button">Add signature</button>
       <h3>Date</h3>
-      <div class="row">
-        <select id="date-fmt" aria-label="Date format" style="flex:1"></select>
-      </div>
+      <select id="date-fmt" aria-label="Date format"></select>
       <input id="date-text" aria-label="Date text" autocomplete="off">
-      <button id="add-date" type="button">Add date to page</button>
+      <button id="add-date" type="button">Add date</button>
       <h3>Text</h3>
-      <input id="free-text" placeholder="Name, initials, title…" aria-label="Text to add" autocomplete="off">
-      <button id="add-text" type="button">Add text to page</button>
+      <input id="free-text" placeholder="Name, initials, a note…" aria-label="Text to add" autocomplete="off">
+      <button id="add-text" type="button">Add text</button>
+      <h3>Image &amp; whiteout</h3>
+      <input type="file" id="img-in" class="vh" accept="image/png,image/jpeg,image/webp,image/gif">
+      <label for="img-in" class="btn" style="margin:0">Add image or stamp</label>
+      <button id="add-rect" type="button">Add whiteout box</button>
+      <p class="note" style="margin:0">Whiteout hides what’s underneath; add text on top to replace it.</p>
       <button id="del-mark" type="button" disabled>Remove selected item</button>
     </div>
   </div>
 </div>
+<div id="busy" hidden><div role="status" aria-live="polite"><b id="busy-t">Working…</b><i id="busy-bar"></i></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -279,77 +287,294 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 48px}
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
-const A4 = [595.28, 841.89];
-const docs = new Map();
-let pages = [], sel = new Set(), hist = [], seq = 0, last = null, busy = false, dlNs, ed = null;
+const A4 = [595.28, 841.89], LETTER = [612, 792], MM = 2.83465;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone = o => structuredClone(o);
+const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+const meas = document.createElement('canvas').getContext('2d');
 
-function say(t, err) { const m = $('#msg'); m.textContent = t; m.className = err ? 'err' : ''; }
+/* ---------- icons ---------- */
+const CAT = { org: '#e5482d', opt: '#16a34a', cnv: '#e08a00', edt: '#d02670' };
+const SYM = {
+  merge: '<path d="M15 18l6 6-6 6M33 18l-6 6 6 6"/>',
+  split: '<path d="M24 14v20M19 18l-5 6 5 6M29 18l5 6-5 6"/>',
+  organize: '<rect x="15" y="15" width="7.5" height="7.5" rx="1.5"/><rect x="25.5" y="15" width="7.5" height="7.5" rx="1.5"/><rect x="15" y="25.5" width="7.5" height="7.5" rx="1.5"/><rect x="25.5" y="25.5" width="7.5" height="7.5" rx="1.5"/>',
+  rotate: '<path d="M32 25a8 8 0 1 1-2.6-6.6M30 13v6h-6"/>',
+  remove: '<path d="M17 17l14 14M31 17L17 31"/>',
+  extract: '<path d="M24 32V16M18 22l6-6 6 6M16 34h16"/>',
+  compress: '<path d="M24 12v9M19.5 16.5L24 21l4.5-4.5M24 36v-9M19.5 31.5L24 27l4.5 4.5M15 24h18"/>',
+  crop: '<path d="M19 13v16h16M13 19h16v16"/>',
+  jpg: '<rect x="14" y="15" width="20" height="18" rx="2"/><path d="M15 30l6-7 5 5 3-3 4 5"/><circle cx="28.5" cy="20" r="1.8"/>',
+  topdf: '<rect x="13" y="16" width="14" height="13" rx="2"/><path d="M16 27l4-4 3 3 2-2M29 24h6M32 21l3 3-3 3"/>',
+  sign: '<path d="M13 30c3-9 6-12 7-9s-3 9 1 7 4-7 6-5-1 5 2 4 4-3 6-3M13 35h22"/>',
+  edit: '<path d="M16 32l1.6-5.6L29 15l4 4-11.4 11.4zM27 17l4 4"/>',
+  numbers: '<path d="M16 18l3-2v14M24 19a3.2 3.2 0 0 1 6 1.4c0 3-6 5.5-6 9.6h6.5"/>',
+  watermark: '<path d="M24 13c6 7.5 9 11.5 9 15.5a9 9 0 0 1-18 0c0-4 3-8 9-15.5z"/>',
+  meta: '<circle cx="24" cy="24" r="10"/><path d="M24 22v7M24 18.5v.5"/>'
+};
+const icon = (sym, c, s = 52) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="${c}" opacity=".13"/><g fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${SYM[sym]}</g></svg>`;
 
-/* ---------- top nav ---------- */
-function openTab(name) {
-  const cur = $('[data-tab][aria-expanded=true]')?.dataset.tab, show = name && name !== cur;
-  $$('[data-tab]').forEach(b => b.setAttribute('aria-expanded', String(show && b.dataset.tab === name)));
-  $('#panel').hidden = !show;
-  $$('#panel>section').forEach(s => s.hidden = s.dataset.p !== name);
+/* ---------- state ---------- */
+const docs = new Map();
+let files = [], pages = [], sel = new Set(), hist = [], seq = 0, last = null, tool = null, results = [], carry = null, ed = null, dlNs, dlP;
+
+function toast(t, err) {
+  const m = $('#toast'); m.textContent = t; m.className = err ? 'err' : ''; m.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => m.hidden = true, err ? 6000 : 3500);
 }
-$$('[data-tab]').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
-$$('#panel .x').forEach(b => b.addEventListener('click', () => openTab(null)));
-const badges = () => { $('#num-badge').hidden = !$('#num-on').checked; $('#wm-badge').hidden = !$('#wm-on').checked; };
-$('#num-on').addEventListener('change', badges); $('#wm-on').addEventListener('change', badges);
+function info(t, err) { const m = $('#info'); m.textContent = t || ''; m.className = err ? 'err' : ''; }
+function busy(t, p) { const b = $('#busy'); if (t === false) { b.hidden = true; return; } b.hidden = false; $('#busy-t').textContent = t; $('#busy-bar').style.setProperty('--p', Math.round((p ?? .3) * 100) + '%'); }
+const tick = () => new Promise(r => setTimeout(r));
+
+/* ---------- tools ---------- */
+const seg = (name, items, v) => `<div class="seg" data-seg="${name}" role="group">${items.map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${k === v}">${l}</button>`).join('')}</div>`;
+const segVal = n => $(`[data-seg="${n}"] [aria-pressed=true]`)?.dataset.v;
+const val = id => $('#' + id)?.value ?? '';
+const num = (id, d = 0) => { const v = parseFloat(val(id)); return isNaN(v) ? d : v; };
+const ON = id => !!$('#' + id)?.checked;
+
+function parseRanges(txt, n) {
+  return txt.split(/[,;]+/).map(s => s.trim()).filter(Boolean).map(s => {
+    const m = s.match(/^(\d+)?\s*(?:-\s*(\d+)?)?$/);
+    if (!m || (!m[1] && !m[2])) throw new Error(`“${s}” isn’t a page range`);
+    const a = m[1] ? +m[1] : 1, z = s.includes('-') ? (m[2] ? +m[2] : n) : a;
+    if (a < 1 || z > n || a > z) throw new Error(`“${s}” is outside pages 1–${n}`);
+    return [a, z];
+  });
+}
+function splitGroups() {
+  const n = pages.length, mode = segVal('sp');
+  if (mode === 'all') return pages.map((p, i) => ({ label: `page-${i + 1}`, list: [p] }));
+  if (mode === 'fixed') {
+    const k = Math.max(1, Math.floor(num('sp-n', 1))), g = [];
+    for (let i = 0; i < n; i += k) g.push({ label: `pages-${i + 1}-${Math.min(n, i + k)}`, list: pages.slice(i, i + k) });
+    return g;
+  }
+  if (!val('sp-r').trim()) throw new Error('Type the ranges you want, such as 1-3, 4-6');
+  return parseRanges(val('sp-r'), n).map(([a, z]) => ({ label: a === z ? `page-${a}` : `pages-${a}-${z}`, list: pages.slice(a - 1, z) }));
+}
+const HUES = [212, 12, 145, 38, 330, 268, 178, 95];
+const numOpts = () => ({ pos: $('.posg [aria-pressed=true]')?.dataset.v || 'bc', m: +val('nm-m') || 30, from: Math.max(1, Math.floor(num('nm-from', 1))), start: Math.floor(num('nm-start', 1)), fmt: val('nm-fmt') || '{n}', size: num('nm-size', 11), color: val('nm-col') || '#1f1f1f' });
+let wmImg = null;
+const wmOpts = () => ({ type: segVal('wt'), text: val('wm-text').trim(), size: num('wm-size', 60), color: val('wm-col'), op: num('wm-op', 25) / 100, ang: num('wm-ang', 45), tile: segVal('wp') === 'tile', scale: num('wm-scale', 40) / 100, img: wmImg });
+const cropOpts = () => ({ t: num('cr-t') * MM, r: num('cr-r') * MM, b: num('cr-b') * MM, l: num('cr-l') * MM });
+const imgOpts = () => ({ size: val('jp-size'), orient: segVal('jo'), margin: +segVal('jm') });
+
+const T = {
+  merge: { c: 'org', ic: 'merge', n: 'Merge PDF', d: 'Combine PDFs and images into one file, in exactly the order you want.', acc: 'both', view: 'files', min: 2, go: 'Merge PDF', ok: 'Your files are merged',
+    opts: () => `<p class="note">Drag files to change their order, or use the arrows on each file. Images become A4 pages.</p><label>Sort</label><div class="row"><button type="button" data-act="az">A → Z</button><button type="button" data-act="za">Z → A</button></div>`,
+    run: async () => [{ name: `${base()}-merged.pdf`, blob: pdf(await build(files.flatMap(id => pages.filter(p => p.d === id)), {})) }] },
+  split: { c: 'org', ic: 'split', n: 'Split PDF', d: 'Separate one PDF into several by ranges, fixed size, or every page.', acc: 'pdf', view: 'pages', go: 'Split PDF', ok: 'Your PDF is split',
+    opts: () => `<label>Split mode</label>${seg('sp', [['ranges', 'Custom ranges'], ['fixed', 'Fixed size'], ['all', 'Every page']], 'ranges')}
+      <div data-show="sp:ranges"><label for="sp-r">Ranges</label><input id="sp-r" placeholder="e.g. 1-3, 4-6, 7-" autocomplete="off"><label class="chk"><input type="checkbox" id="sp-merge"> Merge all ranges into one PDF</label></div>
+      <div data-show="sp:fixed" hidden><label for="sp-n">Pages per file</label><input id="sp-n" type="number" min="1" value="2"></div>
+      <div data-show="sp:all" hidden><p class="note">Every page becomes its own PDF.</p></div>`,
+    prep: () => { $('#sp-r').value = pages.length > 1 ? `1-${Math.ceil(pages.length / 2)}, ${Math.ceil(pages.length / 2) + 1}-${pages.length}` : '1'; },
+    tags: () => { try { const g = splitGroups(), m = new Map(); g.forEach((x, k) => x.list.forEach(p => { if (!m.has(p.u)) m.set(p.u, k); })); info(ON('sp-merge') && segVal('sp') === 'ranges' ? `1 PDF from ${g.length} ranges` : `${g.length} PDF${g.length > 1 ? 's' : ''} will be created`); return m; } catch (e) { info(e.message, true); return new Map(); } },
+    run: async () => {
+      const g = splitGroups();
+      if (segVal('sp') === 'ranges' && ON('sp-merge')) return [{ name: `${base()}-extracted.pdf`, blob: pdf(await build(g.flatMap(x => x.list), {})) }];
+      const out = []; for (const [k, x] of g.entries()) { busy(`Creating file ${k + 1} of ${g.length}…`, (k + 1) / g.length); out.push({ name: `${base()}-${x.label}.pdf`, blob: pdf(await build(x.list, {})) }); }
+      return out;
+    } },
+  organize: { c: 'org', ic: 'organize', n: 'Organize PDF', d: 'Sort, add, duplicate, rotate and delete pages — across several files at once.', acc: 'both', view: 'pages', go: 'Organize', ok: 'Your PDF is organized', sel: true, drag: true, btns: [['rl', '↺', 'Rotate left'], ['rr', '↻', 'Rotate right'], ['del', '✕', 'Delete']],
+    opts: () => `<p class="note">Drag pages to reorder. Click to select, Shift-click for a range, then use the toolbar. Shortcuts: Ctrl+Z undo, Ctrl+A select all, Delete removes.</p><p class="note">Files you add are appended, so you can build one PDF from many.</p>`,
+    run: async () => [{ name: `${base()}-organized.pdf`, blob: pdf(await build(pages, {})) }] },
+  rotate: { c: 'org', ic: 'rotate', n: 'Rotate PDF', d: 'Turn every page, or just the ones that came out sideways.', acc: 'pdf', view: 'pages', go: 'Rotate PDF', ok: 'Your PDF is rotated', click: 'rr', btns: [['rl', '↺', 'Rotate left'], ['rr', '↻', 'Rotate right']],
+    opts: () => `<label>All pages</label><div class="row"><button type="button" data-act="all-l">↺ Left</button><button type="button" data-act="all-r">↻ Right</button><button type="button" data-act="all-0">Reset</button></div><p class="note">Click a page to turn it right, or use its arrows.</p>`,
+    info: () => { const k = pages.filter(p => p.rot).length; return k ? `${k} page${k > 1 ? 's' : ''} rotated` : 'No pages rotated yet'; },
+    run: async () => { if (!pages.some(p => p.rot)) throw new Error('Rotate at least one page first'); return [{ name: `${base()}-rotated.pdf`, blob: pdf(await build(pages, {})) }]; } },
+  remove: { c: 'org', ic: 'remove', n: 'Remove pages', d: 'Pick the pages you don’t need and get a clean PDF without them.', acc: 'pdf', view: 'pages', go: 'Remove pages', ok: 'Pages removed', click: 'mark',
+    opts: () => `<p class="note">Click pages to mark them for removal, or type them below.</p><label for="rm-r">Pages to remove</label><input id="rm-r" placeholder="e.g. 2, 5-7" autocomplete="off"><div class="row" style="margin-top:8px"><button type="button" data-act="rm-apply">Mark these</button><button type="button" data-act="rm-clear">Clear marks</button></div>`,
+    info: () => { const k = pages.filter(p => p.del).length; return `${k} marked · ${pages.length - k} page${pages.length - k === 1 ? '' : 's'} will remain`; },
+    run: async () => { const keep = pages.filter(p => !p.del); if (keep.length === pages.length) throw new Error('Mark at least one page to remove'); if (!keep.length) throw new Error('You can’t remove every page'); return [{ name: `${base()}-trimmed.pdf`, blob: pdf(await build(keep, {})) }]; } },
+  extract: { c: 'org', ic: 'extract', n: 'Extract pages', d: 'Pull the pages you need into a new PDF, or one PDF per page.', acc: 'pdf', view: 'pages', go: 'Extract pages', ok: 'Pages extracted', sel: true,
+    opts: () => `<p class="note">Click pages to select them, or type them below.</p><label for="ex-r">Pages to extract</label><input id="ex-r" placeholder="e.g. 1, 3-5" autocomplete="off"><div class="row" style="margin-top:8px"><button type="button" data-act="ex-apply">Select these</button><button type="button" data-act="ex-clear">Clear</button></div><label class="chk"><input type="checkbox" id="ex-each"> Save each page as a separate PDF</label>`,
+    info: () => `${sel.size} page${sel.size === 1 ? '' : 's'} selected`,
+    run: async () => {
+      const list = pages.filter(p => sel.has(p.u)); if (!list.length) throw new Error('Select at least one page');
+      if (ON('ex-each')) { const out = []; for (const p of list) out.push({ name: `${base()}-page-${pages.indexOf(p) + 1}.pdf`, blob: pdf(await build([p], {})) }); return out; }
+      return [{ name: `${base()}-extracted.pdf`, blob: pdf(await build(list, {})) }];
+    } },
+  compress: { c: 'opt', ic: 'compress', n: 'Compress PDF', d: 'Shrink scans and image-heavy PDFs, one file or a whole batch.', acc: 'pdf', view: 'files', go: 'Compress PDF', ok: 'Your PDFs are compressed',
+    opts: () => `<label>Compression level</label><div class="opt-card" data-seg="cl" role="group">
+      <button type="button" class="lv" data-v="extreme" aria-pressed="false"><b>Extreme</b><small>Smallest file, lower image quality</small></button>
+      <button type="button" class="lv" data-v="recommended" aria-pressed="true"><b>Recommended</b><small>Good quality, much smaller</small></button>
+      <button type="button" class="lv" data-v="light" aria-pressed="false"><b>Light</b><small>High quality, smaller</small></button>
+      <button type="button" class="lv" data-v="lossless" aria-pressed="false"><b>Lossless</b><small>Keeps text selectable; small savings only</small></button></div>
+      <p class="note">The first three turn each page into a compressed image, so text can no longer be selected or searched. If a file would get bigger, the original is kept.</p>`,
+    run: async () => {
+      const lv = segVal('cl'), out = [];
+      for (const [k, id] of files.entries()) {
+        const d = docs.get(id); busy(`Compressing ${d.name}…`, k / files.length);
+        const b = await compressDoc(d, lv, f => busy(`Compressing ${d.name}… page ${f[0]} of ${f[1]}`, (k + f[0] / f[1]) / files.length));
+        out.push({ name: d.name.replace(/\.pdf$/i, '') + '-compressed.pdf', blob: pdf(b), before: d.bytes.length });
+      }
+      return out;
+    } },
+  crop: { c: 'opt', ic: 'crop', n: 'Crop PDF', d: 'Trim margins from every page, with a live preview of what stays.', acc: 'pdf', view: 'pages', go: 'Crop PDF', ok: 'Your PDF is cropped',
+    opts: () => `<p class="note">Margins to cut away, in millimetres. The shaded area is removed.</p><div class="two"><div><label for="cr-t">Top</label><input id="cr-t" type="number" min="0" value="10"></div><div><label for="cr-b">Bottom</label><input id="cr-b" type="number" min="0" value="10"></div><div><label for="cr-l">Left</label><input id="cr-l" type="number" min="0" value="10"></div><div><label for="cr-r">Right</label><input id="cr-r" type="number" min="0" value="10"></div></div><div class="row" style="margin-top:10px"><button type="button" data-act="cr-0">None</button><button type="button" data-act="cr-10">10 mm</button><button type="button" data-act="cr-20">20 mm</button></div>`,
+    preview: (p, n, N, v) => { const c = cropOpts(); return `<div class="cropb" style="left:${c.l / v.vw * 100}%;right:${c.r / v.vw * 100}%;top:${c.t / v.vh * 100}%;bottom:${c.b / v.vh * 100}%"></div>`; },
+    run: async () => [{ name: `${base()}-cropped.pdf`, blob: pdf(await build(pages, { crop: cropOpts() })) }] },
+  'jpg-to-pdf': { c: 'cnv', ic: 'topdf', n: 'JPG to PDF', d: 'Turn photos and scans (JPG, PNG, WebP, GIF) into a PDF.', acc: 'img', view: 'files', go: 'Convert to PDF', ok: 'Your images are now a PDF', pick: 'Select images',
+    opts: () => `<label for="jp-size">Page size</label><select id="jp-size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as image</option></select>
+      <label>Orientation</label>${seg('jo', [['auto', 'Auto'], ['p', 'Portrait'], ['l', 'Landscape']], 'auto')}
+      <label>Margin</label>${seg('jm', [['0', 'None'], ['20', 'Small'], ['50', 'Big']], '20')}
+      <label class="chk"><input type="checkbox" id="jp-merge" checked> Merge all images into one PDF</label>`,
+    run: async () => {
+      const o = { img: imgOpts() }, list = files.map(id => pages.find(p => p.d === id));
+      if (ON('jp-merge')) return [{ name: `${base()}.pdf`, blob: pdf(await build(list, o)) }];
+      const out = []; for (const p of list) out.push({ name: docs.get(p.d).name.replace(/\.[^.]+$/, '') + '.pdf', blob: pdf(await build([p], o)) }); return out;
+    } },
+  'pdf-to-jpg': { c: 'cnv', ic: 'jpg', n: 'PDF to JPG', d: 'Save every page as a crisp JPG or PNG image.', acc: 'pdf', view: 'pages', go: 'Convert to images', ok: 'Your pages are images now',
+    opts: () => `<label>Format</label>${seg('if', [['jpg', 'JPG'], ['png', 'PNG']], 'jpg')}<label for="if-dpi">Quality</label><select id="if-dpi"><option value="96">Screen · 96 dpi</option><option value="150" selected>Standard · 150 dpi</option><option value="300">Print · 300 dpi</option></select>`,
+    run: async () => {
+      const fmt = segVal('if'), scale = +val('if-dpi') / 72, js = await pdfjsLib.getDocument({ data: await build(pages, {}) }).promise, out = [];
+      try { for (let i = 1; i <= js.numPages; i++) { busy(`Rendering page ${i} of ${js.numPages}…`, i / js.numPages); const c = await renderPage(await js.getPage(i), scale); out.push({ name: `${base()}-${String(i).padStart(3, '0')}.${fmt}`, blob: await new Promise(r => c.toBlob(r, fmt === 'jpg' ? 'image/jpeg' : 'image/png', .92)) }); c.width = c.height = 0; } }
+      finally { js.destroy(); }
+      return out;
+    } },
+  sign: { c: 'edt', ic: 'sign', n: 'Sign PDF', d: 'Draw or type your signature, add the date, and place them anywhere.', acc: 'pdf', view: 'pages', go: 'Sign PDF', ok: 'Your PDF is signed', click: 'open', btns: [['open', '✎ Sign', 'Sign']],
+    opts: () => `<p class="note">Click the page you want to sign. Draw or type your signature once, then add it, today’s date or your initials and drag them into place.</p><p class="note">Signatures are images on the page, not certified digital signatures.</p>`,
+    info: () => { const k = pages.filter(p => p.marks.length).length; return k ? `${k} page${k > 1 ? 's' : ''} signed` : 'Click a page to sign it'; },
+    run: async () => { if (!pages.some(p => p.marks.length)) throw new Error('Sign at least one page first'); return [{ name: `${base()}-signed.pdf`, blob: pdf(await build(pages, {})) }]; } },
+  edit: { c: 'edt', ic: 'edit', n: 'Edit PDF', d: 'Add text, images, stamps and whiteout boxes to any page.', acc: 'pdf', view: 'pages', go: 'Save changes', ok: 'Your edits are saved', click: 'open', btns: [['open', '✎ Edit', 'Edit']],
+    opts: () => `<p class="note">Click a page to open it. Add text, an image or stamp, or a whiteout box to cover something — then type replacement text on top.</p>`,
+    info: () => { const k = pages.filter(p => p.marks.length).length; return k ? `${k} page${k > 1 ? 's' : ''} edited` : 'Click a page to edit it'; },
+    run: async () => { if (!pages.some(p => p.marks.length)) throw new Error('Add something to at least one page'); return [{ name: `${base()}-edited.pdf`, blob: pdf(await build(pages, {})) }]; } },
+  'page-numbers': { c: 'edt', ic: 'numbers', n: 'Page numbers', d: 'Number your pages with the position, style and starting point you choose.', acc: 'pdf', view: 'pages', go: 'Add page numbers', ok: 'Page numbers added',
+    opts: () => `<label>Position</label><div class="posg" role="group">${[['tl', '↖'], ['tc', '↑'], ['tr', '↗'], ['bl', '↙'], ['bc', '↓'], ['br', '↘']].map(([k, a]) => `<button type="button" data-v="${k}" aria-pressed="${k === 'bc'}" aria-label="${k}">${a}</button>`).join('')}</div>
+      <label for="nm-m">Margin</label><select id="nm-m"><option value="20">Small</option><option value="30" selected>Recommended</option><option value="50">Big</option></select>
+      <label for="nm-fmt">Text</label><select id="nm-fmt"><option value="{n}">1</option><option value="{n} / {t}">1 / 9</option><option value="Page {n}">Page 1</option><option value="Page {n} of {t}">Page 1 of 9</option><option value="- {n} -">- 1 -</option></select>
+      <div class="two"><div><label for="nm-from">Start on page</label><input id="nm-from" type="number" min="1" value="1"></div><div><label for="nm-start">First number</label><input id="nm-start" type="number" value="1"></div>
+      <div><label for="nm-size">Size (pt)</label><input id="nm-size" type="number" min="6" max="48" value="11"></div><div><label for="nm-col">Colour</label><input id="nm-col" type="color" value="#1f1f1f"></div></div>`,
+    preview: (p, n, N, v) => {
+      const o = numOpts(); if (n + 1 < o.from) return '';
+      const t = numText(o, n, N), h = o.pos[1] === 'l' ? `left:${o.m / v.vw * 100}%` : o.pos[1] === 'r' ? `right:${o.m / v.vw * 100}%` : 'left:50%;transform:translateX(-50%)';
+      return `<span class="pn" style="${h};${o.pos[0] === 'b' ? 'bottom' : 'top'}:${o.m * .8 / v.vh * 100}%;font-size:${o.size / v.vh * 100}cqh;color:${esc(o.color)}">${esc(t)}</span>`;
+    },
+    run: async () => [{ name: `${base()}-numbered.pdf`, blob: pdf(await build(pages, { num: numOpts() })) }] },
+  watermark: { c: 'edt', ic: 'watermark', n: 'Watermark', d: 'Stamp text or an image over your pages — once, or tiled across them.', acc: 'pdf', view: 'pages', go: 'Add watermark', ok: 'Watermark added',
+    opts: () => `<label>Type</label>${seg('wt', [['text', 'Text'], ['image', 'Image']], 'text')}
+      <div data-show="wt:text"><label for="wm-text">Text</label><input id="wm-text" value="CONFIDENTIAL" autocomplete="off"><div class="two"><div><label for="wm-size">Size (pt)</label><input id="wm-size" type="number" min="8" max="200" value="60"></div><div><label for="wm-col">Colour</label><input id="wm-col" type="color" value="#d02670"></div></div></div>
+      <div data-show="wt:image" hidden><input type="file" id="wm-file" class="vh" accept="image/png,image/jpeg,image/webp"><label for="wm-file" class="btn" style="margin:12px 0 0;color:var(--ink)">Choose image</label><p class="note" id="wm-fname">No image chosen</p><label for="wm-scale">Width <span id="wm-scale-v">40</span>% of page</label><input id="wm-scale" type="range" min="5" max="100" value="40"></div>
+      <label>Position</label>${seg('wp', [['center', 'Centre'], ['tile', 'Tiled']], 'center')}
+      <label for="wm-ang">Rotation</label><select id="wm-ang"><option value="0">0°</option><option value="45" selected>45°</option><option value="-45">-45°</option><option value="90">90°</option></select>
+      <label for="wm-op">Opacity <span id="wm-op-v">25</span>%</label><input id="wm-op" type="range" min="5" max="100" value="25">`,
+    preview: (p, n, N, v) => {
+      const o = wmOpts(), box = wmBox(o, v.vw, v.vh); if (!box) return '';
+      return wmCenters(o, v.vw, v.vh, box.w, box.h).map(([cx, cy]) => {
+        const pos = `left:${cx / v.vw * 100}%;top:${(1 - cy / v.vh) * 100}%;transform:translate(-50%,-50%) rotate(${-o.ang}deg);opacity:${o.op}`;
+        return o.type === 'text' ? `<span class="wmk" style="${pos};font-size:${box.s / v.vh * 100}cqh;color:${esc(o.color)}">${esc(o.text)}</span>` : `<img class="wmk" src="${o.img.src}" alt="" style="${pos};width:${box.w / v.vw * 100}%">`;
+      }).join('');
+    },
+    run: async () => { const o = wmOpts(); if (o.type === 'text' ? !o.text : !o.img) throw new Error(o.type === 'text' ? 'Type the watermark text' : 'Choose a watermark image'); return [{ name: `${base()}-watermarked.pdf`, blob: pdf(await build(pages, { wm: o })) }]; } },
+  metadata: { c: 'edt', ic: 'meta', n: 'Edit metadata', d: 'Change or wipe the title, author, subject and keywords stored in PDFs.', acc: 'pdf', view: 'files', go: 'Save metadata', ok: 'Metadata updated',
+    opts: () => `<p class="note">Applied to every file in the list. Pre-filled from the first file.</p><label for="md-title">Title</label><input id="md-title" autocomplete="off"><label for="md-author">Author</label><input id="md-author" autocomplete="off"><label for="md-subject">Subject</label><input id="md-subject" autocomplete="off"><label for="md-kw">Keywords</label><input id="md-kw" placeholder="comma, separated" autocomplete="off"><label for="md-creator">Creator app</label><input id="md-creator" autocomplete="off"><div class="row" style="margin-top:12px"><button type="button" data-act="md-wipe">Clear all fields</button></div>`,
+    prep: () => { const l = docs.get(files[0])?.lib; if (!l) return; $('#md-title').value = l.getTitle() || ''; $('#md-author').value = l.getAuthor() || ''; $('#md-subject').value = l.getSubject() || ''; $('#md-kw').value = l.getKeywords() || ''; $('#md-creator').value = l.getCreator() || ''; },
+    run: async () => {
+      const out = [];
+      for (const id of files) {
+        const d = docs.get(id), l = await PDFDocument.load(d.bytes, { updateMetadata: false });
+        l.setTitle(val('md-title').trim()); l.setAuthor(val('md-author').trim()); l.setSubject(val('md-subject').trim());
+        l.setKeywords(val('md-kw').split(',').map(s => s.trim()).filter(Boolean)); l.setCreator(val('md-creator').trim()); l.setProducer('PDF editor'); l.setModificationDate(new Date());
+        out.push({ name: d.name, blob: pdf(await l.save()) });
+      }
+      return out;
+    } }
+};
+
+/* ---------- home ---------- */
+function drawHome(cat = 'all') {
+  $('#tools').innerHTML = Object.entries(T).filter(([, t]) => cat === 'all' || t.c === cat).map(([id, t]) =>
+    `<a class="tc" href="#${id}">${icon(t.ic, CAT[t.c])}<h3>${t.n}</h3><p>${t.d}</p></a>`).join('');
+}
+$$('[data-cat]').forEach(b => b.addEventListener('click', () => { $$('[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawHome(b.dataset.cat); }));
+
+/* ---------- routing ---------- */
+function route() {
+  const id = location.hash.slice(1);
+  $$('.hnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  if (ed) closeEd(false);
+  if (!T[id]) { clearAll(); tool = null; $('#home').hidden = false; $('#tool').hidden = true; document.title = 'PDF editor'; return; }
+  enter(id);
+}
+function enter(id) {
+  clearAll(); tool = id; const t = T[id];
+  document.title = `${t.n} · PDF editor`;
+  $('#home').hidden = true; $('#tool').hidden = false;
+  $('#st-ico').innerHTML = icon(t.ic, CAT[t.c], 64);
+  $('#st-h').textContent = t.n; $('#st-p').textContent = t.d;
+  $('#st-btn').textContent = t.pick || (t.acc === 'pdf' ? (t.view === 'files' && t.min !== 2 ? 'Select PDF files' : 'Select PDF file') : t.acc === 'img' ? 'Select images' : 'Select files');
+  $('#file').accept = t.acc === 'img' ? 'image/png,image/jpeg,image/webp,image/gif,image/bmp' : t.acc === 'pdf' ? 'application/pdf,.pdf' : 'application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif,image/bmp';
+  $('#sd-h').textContent = t.n; $('#go').textContent = t.go + ' →';
+  $('#opts').innerHTML = t.opts();
+  stage('st'); scrollTo(0, 0);
+  if (carry) { const c = carry; carry = null; addFiles(c); }
+}
+function stage(s) { $('#st').hidden = s !== 'st'; $('#wk').hidden = s !== 'wk'; $('#dn').hidden = s !== 'dn'; }
+addEventListener('hashchange', route);
 
 /* ---------- loading ---------- */
 const loadImg = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('could not be read as an image')); i.src = url; });
-
 async function addFiles(list) {
-  list = [...list]; if (!list.length) return;
-  const fresh = []; let bad = 0;
+  list = [...list]; if (!list.length || !tool) return;
+  const t = T[tool], fresh = []; let bad = [];
   for (const [k, f] of list.entries()) {
-    say(`Reading ${f.name} (${k + 1} of ${list.length})…`);
-    const id = 'd' + (++seq);
+    busy(`Opening ${f.name}…`, (k + .5) / list.length);
+    const id = 'd' + (++seq), isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name), isImg = /^image\//.test(f.type);
     try {
-      if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+      if (isPdf && t.acc !== 'img') {
         const bytes = new Uint8Array(await f.arrayBuffer());
         let lib;
-        try { lib = await PDFDocument.load(bytes); }
-        catch (e) { throw new Error(/encrypt/i.test(e.message) ? 'is password-protected, so it can’t be edited here' : 'could not be read as a PDF'); }
+        try { lib = await PDFDocument.load(bytes, { updateMetadata: false }); }
+        catch (e) { throw new Error(/encrypt/i.test(e.message) ? 'is password-protected' : 'isn’t a readable PDF'); }
         const js = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
-        docs.set(id, { id, name: f.name, kind: 'pdf', bytes, lib, js, thumbs: [] });
+        docs.set(id, { id, name: f.name, kind: 'pdf', bytes, lib, js, thumbs: [], n: js.numPages });
+        files.push(id);
         for (let i = 0; i < js.numPages; i++) {
           const p = await js.getPage(i + 1), [x0, y0, x1, y1] = p.view;
           let w = x1 - x0, h = y1 - y0; if (p.rotate % 180) [w, h] = [h, w];
-          fresh.push({ u: ++seq, d: id, i, rot: 0, ar: w / h, marks: [] });
+          fresh.push({ u: ++seq, d: id, i, rot: 0, ar: w / h, pw: w, ph: h, marks: [] });
         }
-      } else if (/^image\//.test(f.type)) {
+      } else if (isImg && t.acc !== 'pdf') {
         const url = URL.createObjectURL(f), img = await loadImg(url);
         let bytes, type;
         if (/jpe?g/.test(f.type)) { bytes = new Uint8Array(await f.arrayBuffer()); type = 'jpg'; }
         else if (f.type === 'image/png') { bytes = new Uint8Array(await f.arrayBuffer()); type = 'png'; }
-        else {
-          const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
-          c.getContext('2d').drawImage(img, 0, 0);
-          bytes = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer()); type = 'png';
-        }
-        const w = img.naturalWidth, h = img.naturalHeight;
-        docs.set(id, { id, name: f.name, kind: 'img', bytes, type, url, w, h });
-        fresh.push({ u: ++seq, d: id, i: 0, rot: 0, ar: w > h ? A4[1] / A4[0] : A4[0] / A4[1], marks: [] });
-      } else throw new Error('isn’t a PDF or image');
-    } catch (e) { bad++; say(`${f.name} ${e.message}.`, true); }
+        else { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; c.getContext('2d').drawImage(img, 0, 0); bytes = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer()); type = 'png'; }
+        const w = img.naturalWidth, h = img.naturalHeight, [pw, ph] = w > h ? [A4[1], A4[0]] : A4;
+        docs.set(id, { id, name: f.name, kind: 'img', bytes, type, url, w, h, n: 1 });
+        files.push(id);
+        fresh.push({ u: ++seq, d: id, i: 0, rot: 0, ar: pw / ph, pw, ph, marks: [] });
+      } else throw new Error(t.acc === 'img' ? 'isn’t an image' : t.acc === 'pdf' ? 'isn’t a PDF' : 'isn’t a PDF or image');
+    } catch (e) { bad.push(`${f.name} ${e.message}`); }
   }
-  if (fresh.length) {
-    snap(); pages.push(...fresh);
-    if ($('#fname').value === 'edited' || !$('#fname').value) {
-      const names = new Set(pages.filter(p => p.d).map(p => p.d));
-      $('#fname').value = names.size > 1 ? 'merged' : docs.get(fresh[0].d).name.replace(/\.[^.]+$/, '');
-    }
-    render();
-    if (!bad) say(`Added ${fresh.length} page${fresh.length > 1 ? 's' : ''}.`);
-  }
+  busy(false);
+  if (bad.length) toast(bad.join(' · '), true);
+  if (!fresh.length) return;
+  if (pages.length) snap();
+  pages.push(...fresh);
+  if (stageNow() !== 'wk') { stage('wk'); T[tool].prep?.(); }
+  draw();
 }
+const stageNow = () => !$('#wk').hidden ? 'wk' : !$('#dn').hidden ? 'dn' : 'st';
+function clearAll() {
+  for (const d of docs.values()) { try { d.js?.destroy(); } catch {} if (d.url) URL.revokeObjectURL(d.url); }
+  docs.clear(); files = []; pages = []; hist = []; sel.clear(); tq.length = 0; results = []; wmImg = null;
+}
+const base = () => { const d = docs.get(files[0]); return d ? d.name.replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '-') : 'document'; };
+const pdf = b => new Blob([b], { type: 'application/pdf' });
 
 /* ---------- thumbnails ---------- */
 const tq = []; let pumping = false;
+async function renderPage(p, scale, rotation) {
+  const vp = p.getViewport(rotation == null ? { scale } : { scale, rotation });
+  const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+  const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+  await p.render({ canvasContext: cx, viewport: vp }).promise;
+  return c;
+}
 async function pump() {
   if (pumping) return; pumping = true;
   while (tq.length) {
@@ -357,10 +582,7 @@ async function pump() {
     if (d.thumbs[i] || !docs.has(d.id)) continue;
     try {
       const p = await d.js.getPage(i + 1), v1 = p.getViewport({ scale: 1 });
-      const vp = p.getViewport({ scale: Math.min(2, 340 / Math.max(v1.width, v1.height)) });
-      const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
-      await p.render({ canvasContext: cx, viewport: vp }).promise;
+      const c = await renderPage(p, Math.min(2, 360 / Math.max(v1.width, v1.height)));
       d.thumbs[i] = c.toDataURL('image/jpeg', .82);
       $$(`img[data-k="${d.id}-${i}"]`).forEach(im => im.src = d.thumbs[i]);
     } catch {}
@@ -368,158 +590,201 @@ async function pump() {
   pumping = false;
 }
 
-/* ---------- marks (signature, date, text) ---------- */
-function marksHTML(marks, live) {
-  return marks.map(m => `<div class="mk${live && ed?.sel === m.id ? ' on' : ''}" data-id="${m.id}" style="left:${m.x * 100}%;top:${m.y * 100}%;width:${m.w * 100}%;height:${m.h * 100}%">${
-    m.k === 'sig' ? `<img src="${m.src}" alt="Signature">` : `<span style="font-size:${m.h * 78}cqh;color:${esc(m.color)}">${esc(m.text)}</span>`
-  }${live ? '<i class="hd"></i>' : ''}</div>`).join('');
-}
-
-/* ---------- board ---------- */
+/* ---------- workspace ---------- */
 function geo(p) {
   const a = p.rot % 180 ? 1 / p.ar : p.ar;
   const vw = a >= 1 ? 100 : 100 * a, vh = a >= 1 ? 100 / a : 100;
   const [w, h] = p.rot % 180 ? [vh, vw] : [vw, vh];
-  return {
-    pv: `width:${w}%;height:${h}%;transform:translate(-50%,-50%) rotate(${p.rot}deg)`,
-    ov: `width:${vw}%;height:${vh}%;left:${(100 - vw) / 2}%;top:${(100 - vh) / 2}%`
-  };
+  return { pv: `width:${w}%;height:${h}%;transform:translate(-50%,-50%) rotate(${p.rot}deg)`, ov: `width:${vw}%;height:${vh}%;left:${(100 - vw) / 2}%;top:${(100 - vh) / 2}%` };
 }
-function render() {
-  const has = pages.length > 0;
-  $('#drop').hidden = has; $('#board').hidden = !has;
+const vis = p => p.rot % 180 ? { vw: p.ph, vh: p.pw } : { vw: p.pw, vh: p.ph };
+function marksHTML(marks, live) {
+  return marks.map(m => `<div class="mk${live && ed?.sel === m.id ? ' on' : ''}" data-id="${m.id}" style="left:${m.x * 100}%;top:${m.y * 100}%;width:${m.w * 100}%;height:${m.h * 100}%${m.k === 'rect' ? `;background:${esc(m.color)}` : ''}">${
+    m.k === 'img' ? `<img src="${m.src}" alt="">` : m.k === 'txt' ? `<span style="font-size:${m.h * 78}cqh;color:${esc(m.color)}">${esc(m.text)}</span>` : ''
+  }${live ? '<i class="hd"></i>' : ''}</div>`).join('');
+}
+function bar() {
+  const t = T[tool], add = `<label for="file" class="btn">+ Add ${t.acc === 'img' ? 'images' : 'files'}</label>`;
+  let h = add;
+  if (tool === 'organize') h += `<button type="button" data-o="all">${sel.size === pages.length && pages.length ? 'Select none' : 'Select all'}</button><button type="button" data-o="rl" ${sel.size ? '' : 'disabled'}>↺</button><button type="button" data-o="rr" ${sel.size ? '' : 'disabled'}>↻</button><button type="button" data-o="ml" ${sel.size ? '' : 'disabled'}>← Earlier</button><button type="button" data-o="mr" ${sel.size ? '' : 'disabled'}>Later →</button><button type="button" data-o="dup" ${sel.size ? '' : 'disabled'}>Duplicate</button><button type="button" data-o="del" ${sel.size ? '' : 'disabled'}>Delete</button><button type="button" data-o="blank">+ Blank page</button><button type="button" data-o="rev">Reverse</button><button type="button" data-o="undo" ${hist.length ? '' : 'disabled'}>Undo</button>`;
+  if (tool === 'extract') h += `<button type="button" data-o="all">${sel.size === pages.length ? 'Select none' : 'Select all'}</button>`;
+  const nf = files.length, np = pages.length;
+  h += `<span class="sp"></span><span class="wcount">${t.view === 'files' ? `${nf} file${nf === 1 ? '' : 's'}` : `${np} page${np === 1 ? '' : 's'}${nf > 1 ? ` · ${nf} files` : ''}`}</span>`;
+  $('#wbar').innerHTML = h;
+}
+function draw() {
+  if (!tool || stageNow() !== 'wk') return;
+  const t = T[tool], g = $('#grid');
   for (const u of [...sel]) if (!pages.some(p => p.u === u)) sel.delete(u);
-  $('#grid').innerHTML = pages.map((p, n) => {
-    const d = p.d && docs.get(p.d), g = geo(p);
-    let img = '';
-    if (d) {
-      img = d.kind === 'img' ? `<img class="pic" src="${d.url}" alt="">` : `<img data-k="${d.id}-${p.i}" src="${d.thumbs[p.i] || ''}" alt="">`;
-      if (d.kind === 'pdf' && !d.thumbs[p.i]) tq.push([d, p.i]);
-    }
-    const nm = d ? `${d.name}${d.kind === 'pdf' ? ' · p' + (p.i + 1) : ''}` : 'Blank page';
-    return `<li class="pg${sel.has(p.u) ? ' on' : ''}" data-u="${p.u}" draggable="true" aria-selected="${sel.has(p.u)}">
-      <span class="no">${n + 1}</span>
-      <div class="sh"><div class="pv" style="${g.pv}">${img}</div>${p.marks.length ? `<div class="ov" style="${g.ov}">${marksHTML(p.marks)}</div>` : ''}</div>
-      <div class="nm" title="${esc(nm)}">${p.marks.length ? '✎ ' : ''}${esc(nm)}</div>
-      <div class="ft"><button data-a="rl" aria-label="Rotate page ${n + 1} left">↺</button><button data-a="rr" aria-label="Rotate page ${n + 1} right">↻</button><button data-a="sign" aria-label="Sign or date page ${n + 1}">✎</button><button data-a="del" aria-label="Delete page ${n + 1}">✕</button></div>
-    </li>`;
-  }).join('');
-  pump();
-  const files = new Set(pages.filter(p => p.d).map(p => p.d)).size;
-  $('#count').textContent = `${pages.length} page${pages.length === 1 ? '' : 's'} from ${files} file${files === 1 ? '' : 's'}${sel.size ? ` · ${sel.size} selected` : ''}`;
-  $('#all').textContent = sel.size === pages.length && has ? 'Select none' : 'Select all';
-  $$('[data-t]').forEach(b => b.disabled = !sel.size);
-  $('#undo').disabled = !hist.length;
-  $('#save-sel').disabled = !sel.size || busy;
-  $('#save-sel').textContent = sel.size ? `Download ${sel.size} selected page${sel.size > 1 ? 's' : ''}` : 'Download selected pages';
-  ['#save-all', '#split', '#imgs', '#sign-open', '#dl-main', '#dl-bar'].forEach(s => $(s).disabled = !has || busy);
-  $('#sign-open').textContent = sel.size === 1 ? `Sign page ${pages.findIndex(p => sel.has(p.u)) + 1}` : sel.size ? 'Select just one page' : 'Sign page 1';
-  if (sel.size > 1) $('#sign-open').disabled = true;
-  if (!has) say('Add files to begin.');
+  if (t.view === 'files') {
+    g.className = 'grid files';
+    g.innerHTML = files.map((id, k) => {
+      const d = docs.get(id), src = d.kind === 'img' ? d.url : (d.thumbs[0] || '');
+      if (d.kind === 'pdf' && !d.thumbs[0]) tq.push([d, 0]);
+      return `<li class="card" data-u="${id}" draggable="true"><span class="no">${k + 1}</span><div class="sh"><div class="pv" style="width:84%;height:96%;transform:translate(-50%,-50%)"><img ${d.kind === 'pdf' ? `data-k="${id}-0"` : 'class="pic"'} src="${src}" alt="" style="object-fit:contain"></div></div>
+        <div class="nm" title="${esc(d.name)}">${esc(d.name)}</div><div class="meta">${d.kind === 'pdf' ? `${d.n} page${d.n > 1 ? 's' : ''} · ` : ''}${size(d.bytes.length)}</div>
+        <div class="ft"><button type="button" data-a="fl" aria-label="Move ${esc(d.name)} earlier">‹</button><button type="button" data-a="fr" aria-label="Move ${esc(d.name)} later">›</button><button type="button" data-a="fx" aria-label="Remove ${esc(d.name)}">✕</button></div></li>`;
+    }).join('');
+  } else {
+    g.className = 'grid';
+    const N = pages.length, tags = t.tags?.();
+    g.innerHTML = pages.map((p, n) => {
+      const d = p.d && docs.get(p.d), gg = geo(p);
+      let img = '';
+      if (d) { img = d.kind === 'img' ? `<img class="pic" src="${d.url}" alt="">` : `<img data-k="${d.id}-${p.i}" src="${d.thumbs[p.i] || ''}" alt="">`; if (d.kind === 'pdf' && !d.thumbs[p.i]) tq.push([d, p.i]); }
+      const nm = d ? (files.length > 1 ? `${d.name} · p${p.i + 1}` : `Page ${p.i + 1}`) : 'Blank page';
+      const tg = tags?.get(p.u), hue = tg != null ? HUES[tg % HUES.length] : null;
+      const cls = ['card', t.sel && sel.has(p.u) ? 'on' : '', p.del && tool === 'remove' ? 'del' : '', t.click || t.sel ? 'click' : ''].join(' ');
+      return `<li class="${cls}" data-u="${p.u}" ${t.drag ? 'draggable="true"' : ''}><span class="no">${n + 1}</span>${tg != null ? `<span class="tag" style="background:hsl(${hue} 70% 42%)">File ${tg + 1}</span>` : ''}
+        <div class="sh"${hue != null ? ` style="outline:3px solid hsl(${hue} 70% 50%);outline-offset:4px;border-radius:4px"` : ''}><div class="pv" style="${gg.pv}">${img}</div><div class="ov" style="${gg.ov}">${marksHTML(p.marks)}${t.preview ? t.preview(p, n, N, vis(p)) : ''}</div></div>
+        <div class="nm">${p.marks.length ? '✎ ' : ''}${esc(nm)}</div><div class="meta"></div>
+        ${t.btns ? `<div class="ft">${t.btns.map(([a, l, aria]) => `<button type="button" data-a="${a}" aria-label="${aria} page ${n + 1}">${l}</button>`).join('')}</div>` : ''}</li>`;
+    }).join('');
+  }
+  pump(); bar();
+  if (t.info) info(t.info()); else if (!t.tags) info('');
+  $('#go').disabled = t.min ? files.length < t.min : !pages.length;
+  if (t.min && files.length < t.min) info(`Add at least ${t.min} files to merge`);
 }
 function snap() { hist.push(clone(pages)); if (hist.length > 40) hist.shift(); }
-
-function act(t, only) {
-  const target = only ? new Set([only]) : sel;
-  if (!target.size) return;
-  if (t === 'sign') return openEd(only);
+function pageAct(a, only) {
+  const target = only ? new Set([only]) : sel; if (!target.size) return;
+  if (a === 'open') return openEd(only);
   snap();
-  if (t === 'rl' || t === 'rr') pages.forEach(p => { if (target.has(p.u)) p.rot = (p.rot + (t === 'rr' ? 90 : 270)) % 360; });
-  else if (t === 'del') { pages = pages.filter(p => !target.has(p.u)); say(`Deleted ${target.size} page${target.size > 1 ? 's' : ''}. Undo brings ${target.size > 1 ? 'them' : 'it'} back.`); }
-  else if (t === 'dup') { const out = []; pages.forEach(p => { out.push(p); if (target.has(p.u)) out.push({ ...clone(p), u: ++seq }); }); pages = out; }
-  else if (t === 'ml' || t === 'mr') {
-    const a = pages;
-    if (t === 'ml') { for (let i = 1; i < a.length; i++) if (target.has(a[i].u) && !target.has(a[i - 1].u)) [a[i - 1], a[i]] = [a[i], a[i - 1]]; }
-    else { for (let i = a.length - 2; i >= 0; i--) if (target.has(a[i].u) && !target.has(a[i + 1].u)) [a[i + 1], a[i]] = [a[i], a[i + 1]]; }
-  }
-  render();
+  if (a === 'rl' || a === 'rr') pages.forEach(p => { if (target.has(p.u)) p.rot = (p.rot + (a === 'rr' ? 90 : 270)) % 360; });
+  else if (a === 'del') { pages = pages.filter(p => !target.has(p.u)); toast(`Deleted ${target.size} page${target.size > 1 ? 's' : ''} — Undo brings ${target.size > 1 ? 'them' : 'it'} back`); }
+  else if (a === 'dup') { const out = []; pages.forEach(p => { out.push(p); if (target.has(p.u)) out.push({ ...clone(p), u: ++seq }); }); pages = out; }
+  else if (a === 'ml') { for (let i = 1; i < pages.length; i++) if (target.has(pages[i].u) && !target.has(pages[i - 1].u)) [pages[i - 1], pages[i]] = [pages[i], pages[i - 1]]; }
+  else if (a === 'mr') { for (let i = pages.length - 2; i >= 0; i--) if (target.has(pages[i].u) && !target.has(pages[i + 1].u)) [pages[i + 1], pages[i]] = [pages[i], pages[i + 1]]; }
+  draw();
 }
-
 $('#grid').addEventListener('click', e => {
-  const li = e.target.closest('.pg'); if (!li) return;
-  const u = +li.dataset.u, b = e.target.closest('button');
-  if (b) return act(b.dataset.a, u);
-  if (e.shiftKey && last != null) {
-    const ix = pages.map(p => p.u), a = ix.indexOf(last), z = ix.indexOf(u);
-    if (a > -1) { for (let i = Math.min(a, z); i <= Math.max(a, z); i++) sel.add(ix[i]); render(); return; }
+  const li = e.target.closest('.card'); if (!li) return;
+  const t = T[tool], b = e.target.closest('button');
+  if (t.view === 'files') {
+    if (!b) return; const id = li.dataset.u, k = files.indexOf(id);
+    if (b.dataset.a === 'fx') { files.splice(k, 1); pages = pages.filter(p => p.d !== id); const d = docs.get(id); try { d.js?.destroy(); } catch {} if (d.url) URL.revokeObjectURL(d.url); docs.delete(id); if (!files.length) return stage('st'); }
+    else { const j = k + (b.dataset.a === 'fl' ? -1 : 1); if (j >= 0 && j < files.length) [files[k], files[j]] = [files[j], files[k]]; }
+    return draw();
   }
-  sel.has(u) ? sel.delete(u) : sel.add(u); last = u; render();
+  const u = +li.dataset.u;
+  if (b) return pageAct(b.dataset.a, u);
+  if (t.click === 'open') return openEd(u);
+  if (t.click === 'rr') return pageAct('rr', u);
+  if (t.click === 'mark') { const p = pages.find(p => p.u === u); p.del = !p.del; return draw(); }
+  if (t.sel) {
+    if (e.shiftKey && last != null) { const ix = pages.map(p => p.u), a = ix.indexOf(last), z = ix.indexOf(u); if (a > -1) { for (let i = Math.min(a, z); i <= Math.max(a, z); i++) sel.add(ix[i]); return draw(); } }
+    sel.has(u) ? sel.delete(u) : sel.add(u); last = u; draw();
+  }
 });
-$$('[data-t]').forEach(b => b.addEventListener('click', () => act(b.dataset.t)));
-$('#all').addEventListener('click', () => { sel = sel.size === pages.length ? new Set() : new Set(pages.map(p => p.u)); render(); });
-$('#blank').addEventListener('click', () => {
-  snap();
-  let at = pages.length; pages.forEach((p, i) => { if (sel.has(p.u)) at = i + 1; });
-  pages.splice(at, 0, { u: ++seq, d: null, i: 0, rot: 0, ar: A4[0] / A4[1], blank: true, marks: [] });
-  render(); say(`Blank A4 page added at position ${at + 1}.`);
+$('#wbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-o]'); if (!b) return; const o = b.dataset.o;
+  if (o === 'all') { sel = sel.size === pages.length ? new Set() : new Set(pages.map(p => p.u)); draw(); }
+  else if (o === 'blank') { snap(); let at = pages.length; pages.forEach((p, i) => { if (sel.has(p.u)) at = i + 1; }); pages.splice(at, 0, { u: ++seq, d: null, i: 0, rot: 0, ar: A4[0] / A4[1], pw: A4[0], ph: A4[1], marks: [] }); draw(); }
+  else if (o === 'rev') { snap(); pages.reverse(); draw(); }
+  else if (o === 'undo') undo();
+  else pageAct(o);
 });
-$('#rev').addEventListener('click', () => { snap(); pages.reverse(); render(); });
-function undo() { if (!hist.length) return; pages = hist.pop(); render(); say('Undone.'); }
-$('#undo').addEventListener('click', undo);
-$('#clear').addEventListener('click', () => {
-  for (const d of docs.values()) { try { d.js?.destroy(); } catch {} if (d.url) URL.revokeObjectURL(d.url); }
-  docs.clear(); pages = []; hist = []; sel.clear(); tq.length = 0;
-  $('#fname').value = 'edited'; render(); say('Cleared. All files released from memory.');
+function undo() { if (!hist.length) return; pages = hist.pop(); draw(); toast('Undone'); }
+
+/* option panel events */
+$('#opts').addEventListener('click', e => {
+  const sb = e.target.closest('[data-seg] button, .posg button');
+  if (sb) {
+    const g = sb.parentElement; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === sb)));
+    const nm = g.dataset.seg; if (nm) $$(`[data-show^="${nm}:"]`).forEach(el => el.hidden = el.dataset.show !== `${nm}:${sb.dataset.v}`);
+    return draw();
+  }
+  const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
+  const n = pages.length;
+  try {
+    if (a === 'az' || a === 'za') { files.sort((x, y) => docs.get(x).name.localeCompare(docs.get(y).name, undefined, { numeric: true }) * (a === 'az' ? 1 : -1)); }
+    else if (a.startsWith('all-')) { snap(); pages.forEach(p => p.rot = a === 'all-0' ? 0 : (p.rot + (a === 'all-r' ? 90 : 270)) % 360); }
+    else if (a === 'rm-apply') { const r = parseRanges(val('rm-r'), n); pages.forEach((p, i) => { if (r.some(([x, z]) => i + 1 >= x && i + 1 <= z)) p.del = true; }); }
+    else if (a === 'rm-clear') pages.forEach(p => p.del = false);
+    else if (a === 'ex-apply') { const r = parseRanges(val('ex-r'), n); sel = new Set(pages.filter((p, i) => r.some(([x, z]) => i + 1 >= x && i + 1 <= z)).map(p => p.u)); }
+    else if (a === 'ex-clear') sel.clear();
+    else if (a.startsWith('cr-')) ['t', 'r', 'b', 'l'].forEach(k => $('#cr-' + k).value = a.slice(3));
+    else if (a === 'md-wipe') $$('#opts input').forEach(i => i.value = '');
+    draw();
+  } catch (err) { info(err.message, true); }
 });
-$('#sign-open').addEventListener('click', () => { const p = pages.find(p => sel.has(p.u)) || pages[0]; if (p) openEd(p.u); });
+$('#opts').addEventListener('input', e => {
+  if (e.target.id === 'wm-op') $('#wm-op-v').textContent = e.target.value;
+  if (e.target.id === 'wm-scale') $('#wm-scale-v').textContent = e.target.value;
+  if (tool !== 'metadata') draw();
+});
+$('#opts').addEventListener('change', async e => {
+  if (e.target.id !== 'wm-file' || !e.target.files[0]) return;
+  try { wmImg = await toPng(e.target.files[0], 1600); $('#wm-fname').textContent = e.target.files[0].name; draw(); } catch { toast('That image couldn’t be read', true); }
+  e.target.value = '';
+});
+async function toPng(f, max) {
+  const url = URL.createObjectURL(f); try {
+    const i = await loadImg(url), s = Math.min(1, max / Math.max(i.naturalWidth, i.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(i.naturalWidth * s); c.height = Math.round(i.naturalHeight * s);
+    c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+    return { src: c.toDataURL('image/png'), a: c.width / c.height };
+  } finally { URL.revokeObjectURL(url); }
+}
 
 document.addEventListener('keydown', e => {
   if (ed) return edKey(e);
-  if (e.target.closest('input,select,textarea') || $('#board').hidden) return;
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
-  else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); sel = new Set(pages.map(p => p.u)); render(); }
-  else if ((e.key === 'Delete' || e.key === 'Backspace') && sel.size) { e.preventDefault(); act('del'); }
-  else if (e.key === 'Escape') { if (!$('#panel').hidden) openTab(null); else { sel.clear(); render(); } }
+  if (tool !== 'organize' || stageNow() !== 'wk' || e.target.closest('input,select,textarea')) return;
+  const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
+  if (mod && k === 'z') { e.preventDefault(); undo(); }
+  else if (mod && k === 'a') { e.preventDefault(); sel = new Set(pages.map(p => p.u)); draw(); }
+  else if ((e.key === 'Delete' || e.key === 'Backspace') && sel.size) { e.preventDefault(); pageAct('del'); }
+  else if (e.key === 'Escape') { sel.clear(); draw(); }
 });
 
-/* drag to reorder, drop to add */
+/* drag reorder + drop files */
 let dragU = null;
 const grid = $('#grid');
-grid.addEventListener('dragstart', e => { const li = e.target.closest('.pg'); if (!li) return; dragU = +li.dataset.u; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'page'); });
-grid.addEventListener('dragend', () => { dragU = null; $$('.pg').forEach(l => l.classList.remove('drag', 'before', 'after')); });
+grid.addEventListener('dragstart', e => { const li = e.target.closest('.card'); if (!li) return; dragU = li.dataset.u; li.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'x'); });
+grid.addEventListener('dragend', () => { dragU = null; $$('.card').forEach(l => l.classList.remove('drag', 'before', 'after')); });
 grid.addEventListener('dragover', e => {
-  if (dragU == null) return;
-  const li = e.target.closest('.pg'); if (!li) return;
-  e.preventDefault();
+  if (dragU == null) return; const li = e.target.closest('.card'); if (!li) return; e.preventDefault();
   const r = li.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
-  $$('.pg').forEach(l => l.classList.remove('before', 'after')); li.classList.add(after ? 'after' : 'before');
+  $$('.card').forEach(l => l.classList.remove('before', 'after')); li.classList.add(after ? 'after' : 'before');
 });
 grid.addEventListener('drop', e => {
-  if (dragU == null) return;
-  const li = e.target.closest('.pg'); if (!li) return;
+  if (dragU == null) return; const li = e.target.closest('.card'); if (!li) return;
   e.preventDefault(); e.stopPropagation();
-  const to = +li.dataset.u, after = li.classList.contains('after');
-  const moving = sel.has(dragU) ? new Set(sel) : new Set([dragU]);
-  if (moving.has(to)) return;
-  snap();
-  const mv = pages.filter(p => moving.has(p.u)), rest = pages.filter(p => !moving.has(p.u));
-  const at = rest.findIndex(p => p.u === to) + (after ? 1 : 0);
-  rest.splice(at, 0, ...mv); pages = rest; render();
+  const to = li.dataset.u, after = li.classList.contains('after');
+  if (T[tool].view === 'files') {
+    if (to === dragU) return; files = files.filter(x => x !== dragU); files.splice(files.indexOf(to) + (after ? 1 : 0), 0, dragU); return draw();
+  }
+  const du = +dragU, tu = +to, moving = sel.has(du) ? new Set(sel) : new Set([du]); if (moving.has(tu)) return;
+  snap(); const mv = pages.filter(p => moving.has(p.u)), rest = pages.filter(p => !moving.has(p.u));
+  rest.splice(rest.findIndex(p => p.u === tu) + (after ? 1 : 0), 0, ...mv); pages = rest; draw();
 });
-for (const zone of ['#drop', '#board']) {
-  const z = $(zone);
-  z.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); z.classList.add('hot'); } });
-  z.addEventListener('dragleave', e => { if (!z.contains(e.relatedTarget)) z.classList.remove('hot'); });
-  z.addEventListener('drop', e => { z.classList.remove('hot'); if (e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
-}
+const tz = $('#tool');
+tz.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files') && stageNow() !== 'dn') { e.preventDefault(); tz.classList.add('hot'); } });
+tz.addEventListener('dragleave', e => { if (!tz.contains(e.relatedTarget)) tz.classList.remove('hot'); });
+tz.addEventListener('drop', e => { tz.classList.remove('hot'); if (e.dataTransfer.files.length && stageNow() !== 'dn') { e.preventDefault(); addFiles(e.dataTransfer.files); } });
 $('#file').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
 
 /* ---------- building ---------- */
-function opts() {
-  return {
-    num: $('#num-on').checked, pos: $('#num-pos').value, fmt: $('#num-fmt').value,
-    start: parseInt($('#num-start').value) || 0, numSize: +$('#num-size').value || 11,
-    wm: $('#wm-on').checked && $('#wm-text').value.trim() !== '', wmText: $('#wm-text').value.trim(),
-    wmSize: +$('#wm-size').value, wmOp: $('#wm-op').value / 100, wmAng: +$('#wm-ang').value, wmCol: $('#wm-col').value,
-    title: $('#m-title').value.trim(), author: $('#m-author').value.trim(), subject: $('#m-subject').value.trim(), kw: $('#m-kw').value.trim()
-  };
-}
 const hex = h => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 const dataBytes = u => Uint8Array.from(atob(u.split(',')[1]), c => c.charCodeAt(0));
-
+const numText = (o, k, N) => o.fmt.replace('{n}', k + 1 - o.from + o.start).replace('{t}', N - o.from + o.start);
+function textW(t, s) { meas.font = `700 ${s}px Helvetica, Arial, sans-serif`; return meas.measureText(t).width; }
+function wmBox(o, vw, vh) {
+  if (o.type === 'text') { if (!o.text) return null; const w1 = textW(o.text, 1), s = Math.min(o.size, Math.hypot(vw, vh) * .85 / Math.max(.1, w1)); return { s, w: w1 * s, h: s * .72 }; }
+  if (!o.img) return null; const w = vw * o.scale; return { w, h: w / o.img.a };
+}
+function wmCenters(o, vw, vh, w, h) {
+  if (!o.tile) return [[vw / 2, vh / 2]];
+  const a = Math.abs(o.ang) * Math.PI / 180, bw = Math.abs(w * Math.cos(a)) + Math.abs(h * Math.sin(a)), bh = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+  const sx = Math.max(bw + 50, 120), sy = Math.max(bh + 60, 90), out = [];
+  for (let r = 0, y = vh - sy / 2; y > -sy / 2 && out.length < 120; r++, y -= sy)
+    for (let x = (r % 2 ? sx / 2 : 0) + sx / 4; x < vw + sx / 2 && out.length < 120; x += sx) out.push([x, y]);
+  return out;
+}
+const IMGDEF = { size: 'a4', orient: 'auto', margin: 28 };
 async function build(list, o = {}) {
-  const out = await PDFDocument.create();
-  const want = new Map();
+  const out = await PDFDocument.create(), want = new Map();
   list.forEach(p => { const d = p.d && docs.get(p.d); if (d?.kind === 'pdf') (want.get(d.id) || want.set(d.id, []).get(d.id)).push(p.i); });
   const copied = new Map();
   for (const [id, idx] of want) copied.set(id, await out.copyPages(docs.get(id).lib, idx));
@@ -529,56 +794,119 @@ async function build(list, o = {}) {
     if (!d) pg = out.addPage(A4);
     else if (d.kind === 'pdf') pg = out.addPage(copied.get(d.id).shift());
     else {
-      let im = imgs.get(d.id);
-      if (!im) { im = d.type === 'jpg' ? await out.embedJpg(d.bytes) : await out.embedPng(d.bytes); imgs.set(d.id, im); }
-      const [W, H] = d.w > d.h ? [A4[1], A4[0]] : A4, m = 28, s = Math.min((W - 2 * m) / d.w, (H - 2 * m) / d.h);
+      let im = imgs.get(d.id); if (!im) { im = d.type === 'jpg' ? await out.embedJpg(d.bytes) : await out.embedPng(d.bytes); imgs.set(d.id, im); }
+      const L = o.img || IMGDEF, m = L.margin; let W, H, s;
+      if (L.size === 'fit') { s = .75; W = d.w * s + 2 * m; H = d.h * s + 2 * m; }
+      else { const [a, b] = L.size === 'letter' ? LETTER : A4, land = L.orient === 'l' || (L.orient === 'auto' && d.w > d.h); [W, H] = land ? [b, a] : [a, b]; s = Math.min((W - 2 * m) / d.w, (H - 2 * m) / d.h); }
       pg = out.addPage([W, H]);
       pg.drawImage(im, { x: (W - d.w * s) / 2, y: (H - d.h * s) / 2, width: d.w * s, height: d.h * s });
     }
     if (p.rot) pg.setRotation(degrees((((pg.getRotation().angle + p.rot) % 360) + 360) % 360));
   }
   const all = out.getPages(), N = all.length;
-  const needFont = o.num || o.wm || list.some(p => p.marks?.some(m => m.k === 'txt'));
+  const needFont = o.num || o.wm?.type === 'text' || list.some(p => p.marks?.some(m => m.k === 'txt'));
   const bold = needFont && await out.embedFont(StandardFonts.HelveticaBold), reg = needFont && await out.embedFont(StandardFonts.Helvetica);
-  const sigs = new Map();
+  const embeds = new Map(); const png = async src => { let im = embeds.get(src); if (!im) { im = await out.embedPng(dataBytes(src)); embeds.set(src, im); } return im; };
   for (const [k, pg] of all.entries()) {
     const marks = list[k].marks || [];
-    if (!(o.num || o.wm || marks.length)) continue;
-    const r = ((pg.getRotation().angle % 360) + 360) % 360, b = pg.getCropBox();
-    const vw = r % 180 ? b.height : b.width, vh = r % 180 ? b.width : b.height;
+    if (!(o.num || o.wm || o.crop || marks.length)) continue;
+    const r = ((pg.getRotation().angle % 360) + 360) % 360;
+    let b = pg.getCropBox();
+    const geom = () => { const vw = r % 180 ? b.height : b.width, vh = r % 180 ? b.width : b.height; return { vw, vh }; };
     const map = (x, y) => r === 90 ? [b.x + b.width - y, b.y + x] : r === 180 ? [b.x + b.width - x, b.y + b.height - y] : r === 270 ? [b.x + y, b.y + b.height - x] : [b.x + x, b.y + y];
-    const put = (t, vx, vy, size, ang, color, opacity, font = bold) => { const [x, y] = map(vx, vy); pg.drawText(t, { x, y, size, font, color, opacity, rotate: degrees(ang + r) }); };
+    if (o.crop) {
+      const { vw, vh } = geom(), c = o.crop, L = c.l, B = c.b, R = vw - c.r, Tt = vh - c.t;
+      if (R - L > 10 && Tt - B > 10) {
+        const pts = [map(L, B), map(R, Tt)], xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+        const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+        pg.setCropBox(x, y, w, h); pg.setMediaBox(x, y, w, h); b = { x, y, width: w, height: h };
+      }
+    }
+    const { vw, vh } = geom();
+    const origin = (cx, cy, w, h, ang) => { const a = ang * Math.PI / 180; return [cx - (Math.cos(a) * w / 2 - Math.sin(a) * h / 2), cy - (Math.sin(a) * w / 2 + Math.cos(a) * h / 2)]; };
+    const put = (t, vx, vy, size, ang, color, opacity, font) => { const [x, y] = map(vx, vy); pg.drawText(t, { x, y, size, font, color, opacity, rotate: degrees(ang + r) }); };
     for (const m of marks) {
-      const bx = m.x * vw, bw = m.w * vw, bh = m.h * vh, by = vh - (m.y + m.h) * vh;
-      if (m.k === 'sig') {
-        let im = sigs.get(m.src); if (!im) { im = await out.embedPng(dataBytes(m.src)); sigs.set(m.src, im); }
-        const [x, y] = map(bx, by);
-        pg.drawImage(im, { x, y, width: bw, height: bh, rotate: degrees(r) });
-      } else put(m.text, bx, by + bh * .22, bh * .78, 0, hex(m.color), 1, reg);
+      const bx = m.x * vw, bw = m.w * vw, bh = m.h * vh, by = vh - (m.y + m.h) * vh, [x, y] = map(bx, by);
+      if (m.k === 'img') pg.drawImage(await png(m.src), { x, y, width: bw, height: bh, rotate: degrees(r) });
+      else if (m.k === 'rect') pg.drawRectangle({ x, y, width: bw, height: bh, color: hex(m.color), rotate: degrees(r) });
+      else put(m.text, bx, by + bh * .22, bh * .78, 0, hex(m.color), 1, reg);
     }
     if (o.wm) {
-      const s = Math.min(o.wmSize, (Math.hypot(vw, vh) * .85) / Math.max(1, bold.widthOfTextAtSize(o.wmText, 1)));
-      const tw = bold.widthOfTextAtSize(o.wmText, s), a = o.wmAng * Math.PI / 180, hh = s * .35;
-      put(o.wmText, vw / 2 - Math.cos(a) * tw / 2 + Math.sin(a) * hh, vh / 2 - Math.sin(a) * tw / 2 - Math.cos(a) * hh, s, o.wmAng, hex(o.wmCol), o.wmOp);
+      const w = o.wm, box = wmBox(w, vw, vh);
+      if (box) for (const [cx, cy] of wmCenters(w, vw, vh, box.w, box.h)) {
+        if (w.type === 'text') { const tw = bold.widthOfTextAtSize(w.text, box.s), [ox, oy] = origin(cx, cy, tw, box.s * .72, w.ang); put(w.text, ox, oy, box.s, w.ang, hex(w.color), w.op, bold); }
+        else { const [ox, oy] = origin(cx, cy, box.w, box.h, w.ang), [x, y] = map(ox, oy); pg.drawImage(await png(w.img.src), { x, y, width: box.w, height: box.h, rotate: degrees(w.ang + r), opacity: w.op }); }
+      }
     }
-    if (o.num) {
-      const t = o.fmt.replace('{n}', k + o.start).replace('{t}', N + o.start - 1), s = o.numSize;
-      const tw = bold.widthOfTextAtSize(t, s), m = 30;
-      const vx = o.pos[1] === 'c' ? (vw - tw) / 2 : o.pos[1] === 'r' ? vw - m - tw : m;
-      const vy = o.pos[0] === 'b' ? m * .8 : vh - m * .8 - s;
-      put(t, vx, vy, s, 0, rgb(.12, .12, .12), 1);
+    if (o.num && k + 1 >= o.num.from) {
+      const n = o.num, t = numText(n, k, N), tw = bold.widthOfTextAtSize(t, n.size);
+      const vx = n.pos[1] === 'c' ? (vw - tw) / 2 : n.pos[1] === 'r' ? vw - n.m - tw : n.m;
+      const vy = n.pos[0] === 'b' ? n.m * .8 : vh - n.m * .8 - n.size * .72;
+      put(t, vx, vy, n.size, 0, hex(n.color), 1, bold);
     }
   }
   out.setProducer('PDF editor'); out.setCreator('PDF editor');
-  if (o.title) out.setTitle(o.title);
-  if (o.author) out.setAuthor(o.author);
-  if (o.subject) out.setSubject(o.subject);
-  if (o.kw) out.setKeywords(o.kw.split(',').map(s => s.trim()).filter(Boolean));
-  return out.save();
+  return out.save({ useObjectStreams: true });
+}
+const LV = { extreme: { dpi: 72, q: .42 }, recommended: { dpi: 110, q: .62 }, light: { dpi: 150, q: .8 } };
+async function compressDoc(d, lv, prog) {
+  let bytes;
+  if (lv === 'lossless') { const l = await PDFDocument.load(d.bytes, { updateMetadata: false }); bytes = await l.save({ useObjectStreams: true }); }
+  else {
+    const { dpi, q } = LV[lv], out = await PDFDocument.create();
+    for (let i = 1; i <= d.js.numPages; i++) {
+      prog([i, d.js.numPages]); await tick();
+      const p = await d.js.getPage(i), v1 = p.getViewport({ scale: 1 }), c = await renderPage(p, dpi / 72);
+      const jb = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', q))).arrayBuffer());
+      const im = await out.embedJpg(jb), pg = out.addPage([v1.width, v1.height]);
+      pg.drawImage(im, { x: 0, y: 0, width: v1.width, height: v1.height }); c.width = c.height = 0;
+    }
+    const src = d.lib; ['Title', 'Author', 'Subject'].forEach(k => { const v = src['get' + k]?.(); if (v) out['set' + k](v); });
+    bytes = await out.save({ useObjectStreams: true });
+  }
+  return bytes.length < d.bytes.length ? bytes : d.bytes;
 }
 
-const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-let dlP = null;
+/* ---------- run & done ---------- */
+$('#go').addEventListener('click', async () => {
+  const t = T[tool];
+  try {
+    busy(`${t.go}…`, .15); await tick();
+    results = await t.run();
+    busy(false); showDone();
+  } catch (e) {
+    busy(false);
+    const m = /WinAnsi|encode/i.test(e.message) ? 'Some text uses characters the standard PDF font can’t draw. Use basic Latin letters.' : e.message;
+    info(m, true); toast(m, true);
+  }
+});
+function showDone() {
+  const t = T[tool], one = results.length === 1;
+  $('#dn-h').textContent = t.ok;
+  $('#dn-p').textContent = one ? results[0].name : `${results.length} files are ready — they download together as one .zip.`;
+  const before = results.reduce((s, r) => s + (r.before || 0), 0), after = results.reduce((s, r) => s + r.blob.size, 0);
+  $('#dn-saved').innerHTML = tool === 'compress' ? `<span class="saved">${before > after ? `Saved ${Math.round((1 - after / before) * 100)}% · ${size(before)} → ${size(after)}` : `Already as small as it gets · ${size(after)}`}</span>` : '';
+  $('#dn-dl').textContent = one ? `Download ${/\.pdf$/.test(results[0].name) ? 'PDF' : 'file'}` : 'Download all (.zip)';
+  $('#dn-msg').textContent = '';
+  $('#dn-list').innerHTML = results.length > 1 || tool === 'compress' ? results.map((r, k) => `<li><span title="${esc(r.name)}">${esc(r.name)} <small>${size(r.blob.size)}${r.before ? ` · was ${size(r.before)}` : ''}</small></span><button type="button" data-dl="${k}">Download</button></li>`).join('') : '';
+  const chain = one && /\.pdf$/i.test(results[0].name);
+  $('#dn-cont').hidden = !chain;
+  if (chain) $('#dn-cg').innerHTML = Object.entries(T).filter(([id, x]) => id !== tool && x.acc !== 'img').map(([id, x]) => `<a href="#${id}" data-chain="${id}">${icon(x.ic, CAT[x.c], 32)}${x.n}</a>`).join('');
+  stage('dn'); scrollTo(0, 0);
+}
+$('#dn-dl').addEventListener('click', async () => {
+  if (results.length === 1) return save(results[0].name, results[0].blob);
+  busy('Packing .zip…', .6); const zip = new JSZip(); const seen = new Set();
+  results.forEach(r => { let n = r.name, k = 2; while (seen.has(n)) n = r.name.replace(/(\.\w+)$/, `-${k++}$1`); seen.add(n); zip.file(n, r.blob); });
+  const z = await zip.generateAsync({ type: 'blob' }); busy(false);
+  save(`${base()}-${tool}.zip`, z);
+});
+$('#dn-list').addEventListener('click', e => { const b = e.target.closest('[data-dl]'); if (b) { const r = results[+b.dataset.dl]; save(r.name, r.blob); } });
+$('#dn-cg').addEventListener('click', e => { const a = e.target.closest('[data-chain]'); if (!a) return; const r = results[0]; carry = [new File([r.blob], r.name, { type: 'application/pdf' })]; });
+$('#dn-back').addEventListener('click', () => { results = []; stage('wk'); draw(); });
+$('#dn-new').addEventListener('click', () => enter(tool));
+
+/* ---------- downloading ---------- */
 function downloads() {
   if (dlNs) return dlNs;
   if (!window.claude?.use) return null;
@@ -586,261 +914,161 @@ function downloads() {
   return Promise.race([dlP, new Promise(r => setTimeout(() => r(null), 25000))]);
 }
 function plainDownload(filename, blob) {
-  try {
-    const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = filename; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  } catch {}
+  try { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch {}
 }
 async function save(filename, blob) {
+  const msg = t => { $('#dn-msg').textContent = t; };
   const dl = await downloads();
   if (dl) {
-    try { await dl.save({ filename, data: blob }); say(`Downloaded ${filename} (${size(blob.size)}).`); return; }
+    try { await dl.save({ filename, data: blob }); msg(`Downloaded ${filename}`); return; }
     catch (e) {
-      if (e?.code === 'declined') return say('Download cancelled.');
-      if (e?.code === 'rate_limited') return say('A download prompt is already open. Finish it, then try again.', true);
-      if (e?.code === 'host_unavailable') return say('This app can’t save files. Open the editor in a web browser or on a computer to download.', true);
-      if (!['unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e?.code)) return say(`Couldn’t download: ${e?.message || e?.code || e}`, true);
+      if (e?.code === 'declined') return msg('Download cancelled');
+      if (e?.code === 'rate_limited') return msg('A download prompt is already open');
+      if (!['unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'host_unavailable'].includes(e?.code)) return msg(`Couldn’t download: ${e?.message || e?.code || e}`);
       dlNs = null;
     }
   }
-  plainDownload(filename, blob);
-  say(`Downloading ${filename} (${size(blob.size)}).`);
+  plainDownload(filename, blob); msg(`Downloading ${filename}`);
 }
-const base = () => ($('#fname').value.trim() || 'edited').replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '-');
-const fontErr = e => /WinAnsi|encode/i.test(e.message);
 
-async function run(label, fn) {
-  if (busy) return; busy = true; render(); say(label + '…');
-  try { await fn(); }
-  catch (e) { say(fontErr(e) ? 'Some stamp, date or text uses characters the standard font can’t draw. Use basic Latin letters.' : `Something went wrong: ${e.message}`, true); }
-  busy = false; render();
-}
-const pdfBlob = b => new Blob([b], { type: 'application/pdf' });
-
-const dlAll = () => run('Building PDF', async () => save(base() + '.pdf', pdfBlob(await build(pages, opts()))));
-['#save-all', '#dl-main', '#dl-bar'].forEach(s => $(s).addEventListener('click', dlAll));
-$('#save-sel').addEventListener('click', () => run('Building PDF', async () => save(base() + '-selected.pdf', pdfBlob(await build(pages.filter(p => sel.has(p.u)), opts())))));
-
-function groups() {
-  const mode = $('input[name=sm]:checked').value, n = pages.length;
-  if (mode === 'each') return pages.map((p, i) => ({ label: `page-${i + 1}`, list: [p] }));
-  if (mode === 'n') {
-    const k = Math.max(1, parseInt($('#sp-n').value) || 1), g = [];
-    for (let i = 0; i < n; i += k) g.push({ label: `pages-${i + 1}-${Math.min(n, i + k)}`, list: pages.slice(i, i + k) });
-    return g;
-  }
-  const txt = $('#sp-r').value.trim();
-  if (!txt) throw new Error('enter ranges such as 1-3, 5');
-  return txt.split(/[,;]+/).map(s => s.trim()).filter(Boolean).map(s => {
-    const m = s.match(/^(\d+)?\s*(?:-\s*(\d+)?)?$/);
-    if (!m || (!m[1] && !m[2])) throw new Error(`“${s}” isn’t a range`);
-    const a = m[1] ? +m[1] : 1, z = s.includes('-') ? (m[2] ? +m[2] : n) : a;
-    if (a < 1 || z > n || a > z) throw new Error(`range “${s}” is outside pages 1–${n}`);
-    return { label: a === z ? `page-${a}` : `pages-${a}-${z}`, list: pages.slice(a - 1, z) };
-  });
-}
-$('#split').addEventListener('click', () => run('Splitting', async () => {
-  const g = groups(), o = opts();
-  if (g.length === 1) return save(`${base()}-${g[0].label}.pdf`, pdfBlob(await build(g[0].list, o)));
-  const zip = new JSZip();
-  for (const [k, x] of g.entries()) { say(`Splitting… file ${k + 1} of ${g.length}`); zip.file(`${base()}-${x.label}.pdf`, await build(x.list, o)); }
-  await save(`${base()}-split.zip`, await zip.generateAsync({ type: 'blob' }));
-}));
-async function renderPage(js, n, scale) {
-  const p = await js.getPage(n), vp = p.getViewport({ scale });
-  const c = document.createElement('canvas'); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
-  const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
-  await p.render({ canvasContext: cx, viewport: vp }).promise;
-  return c;
-}
-$('#imgs').addEventListener('click', () => run('Rendering images', async () => {
-  const fmt = $('#img-fmt').value, scale = +$('#img-dpi').value / 72;
-  const js = await pdfjsLib.getDocument({ data: await build(pages, opts()) }).promise;
-  const out = [];
-  try {
-    for (let i = 1; i <= js.numPages; i++) {
-      say(`Rendering page ${i} of ${js.numPages}…`);
-      const c = await renderPage(js, i, scale);
-      out.push(await new Promise(r => c.toBlob(r, fmt === 'jpg' ? 'image/jpeg' : 'image/png', .92)));
-      c.width = c.height = 0;
-    }
-  } finally { js.destroy(); }
-  if (out.length === 1) return save(`${base()}.${fmt}`, out[0]);
-  const zip = new JSZip(); out.forEach((b, i) => zip.file(`${base()}-${String(i + 1).padStart(3, '0')}.${fmt}`, b));
-  await save(`${base()}-images.zip`, await zip.generateAsync({ type: 'blob' }));
-}));
-
-$('#wm-size').addEventListener('input', e => $('#wm-size-v').textContent = e.target.value);
-$('#wm-op').addEventListener('input', e => $('#wm-op-v').textContent = e.target.value);
-$('#sp-r').addEventListener('focus', () => $('input[name=sm][value=r]').checked = true);
-$('#sp-n').addEventListener('focus', () => $('input[name=sm][value=n]').checked = true);
-
-/* ---------- sign & date editor ---------- */
+/* ---------- sign & edit editor ---------- */
 const pad = $('#pad'), pc = pad.getContext('2d');
 let mode = 'draw', inked = false, lp = null;
 const edSay = (t, err) => { const m = $('#ed-msg'); m.textContent = t; m.className = err ? 'err' : ''; };
 const ppt = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
 pad.addEventListener('pointerdown', e => { if (mode !== 'draw') return; pad.setPointerCapture(e.pointerId); lp = ppt(e); pc.beginPath(); pc.fillStyle = $('#ink').value; pc.arc(lp[0], lp[1], 2.6, 0, 7); pc.fill(); inked = true; });
-pad.addEventListener('pointermove', e => {
-  if (!lp) return; const p = ppt(e);
-  pc.lineCap = pc.lineJoin = 'round'; pc.lineWidth = 5.5; pc.strokeStyle = $('#ink').value;
-  pc.beginPath(); pc.moveTo(...lp); pc.lineTo(...p); pc.stroke(); lp = p;
-});
+pad.addEventListener('pointermove', e => { if (!lp) return; const p = ppt(e); pc.lineCap = pc.lineJoin = 'round'; pc.lineWidth = 5.5; pc.strokeStyle = $('#ink').value; pc.beginPath(); pc.moveTo(...lp); pc.lineTo(...p); pc.stroke(); lp = p; });
 for (const ev of ['pointerup', 'pointercancel']) pad.addEventListener(ev, () => lp = null);
 function clearPad() { pc.clearRect(0, 0, pad.width, pad.height); inked = false; }
 async function typeSig() {
   clearPad(); const t = $('#sig-name').value.trim(); if (!t) return;
-  const f = $('#sig-font').value; await document.fonts.load(`100px "${f}"`);
+  const f = $('#sig-font').value; try { await document.fonts.load(`100px "${f}"`); } catch {}
   let s = 150; pc.font = `${s}px "${f}", cursive`;
   while (pc.measureText(t).width > pad.width * .9 && s > 30) { s -= 6; pc.font = `${s}px "${f}", cursive`; }
-  pc.fillStyle = $('#ink').value; pc.textAlign = 'center'; pc.textBaseline = 'alphabetic';
-  pc.fillText(t, pad.width / 2, pad.height * .74); inked = true;
+  pc.fillStyle = $('#ink').value; pc.textAlign = 'center'; pc.textBaseline = 'alphabetic'; pc.fillText(t, pad.width / 2, pad.height * .74); inked = true;
 }
-function setMode(m) {
-  mode = m; $('#m-draw').setAttribute('aria-pressed', m === 'draw'); $('#m-type').setAttribute('aria-pressed', m === 'type');
-  $('#type-row').hidden = m !== 'type'; pad.style.cursor = m === 'draw' ? 'crosshair' : 'default';
-  clearPad(); if (m === 'type') { typeSig(); $('#sig-name').focus(); }
-}
-$('#m-draw').addEventListener('click', () => setMode('draw'));
-$('#m-type').addEventListener('click', () => setMode('type'));
+function setMode(m) { mode = m; $('#m-draw').setAttribute('aria-pressed', m === 'draw'); $('#m-type').setAttribute('aria-pressed', m === 'type'); $('#type-row').hidden = m !== 'type'; pad.style.cursor = m === 'draw' ? 'crosshair' : 'default'; clearPad(); if (m === 'type') { typeSig(); $('#sig-name').focus(); } }
+$('#m-draw').addEventListener('click', () => setMode('draw')); $('#m-type').addEventListener('click', () => setMode('type'));
 $('#sig-name').addEventListener('input', typeSig); $('#sig-font').addEventListener('change', typeSig);
 $('#ink').addEventListener('change', () => { if (mode === 'type') typeSig(); });
 $('#pad-clear').addEventListener('click', () => { clearPad(); if (mode === 'type') $('#sig-name').value = ''; });
 function trimPad() {
-  const { width: w, height: h } = pad, d = pc.getImageData(0, 0, w, h).data;
-  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  const { width: w, height: h } = pad, d = pc.getImageData(0, 0, w, h).data; let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return null;
-  const m = 6; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
-  const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1;
-  c.getContext('2d').drawImage(pad, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+  x0 = Math.max(0, x0 - 6); y0 = Math.max(0, y0 - 6); x1 = Math.min(w - 1, x1 + 6); y1 = Math.min(h - 1, y1 + 6);
+  const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; c.getContext('2d').drawImage(pad, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
   return { src: c.toDataURL('image/png'), a: c.width / c.height };
 }
-
-const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const two = n => String(n).padStart(2, '0');
-const FMTS = [
-  d => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`,
-  d => `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,
-  d => `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`,
-  d => `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`,
-  d => `${two(d.getMonth() + 1)}/${two(d.getDate())}/${d.getFullYear()}`,
-  d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`
-];
-function fillDates() {
-  const now = new Date(), i = +($('#date-fmt').value || 0);
-  $('#date-fmt').innerHTML = FMTS.map((f, k) => `<option value="${k}">${f(now)}</option>`).join('');
-  $('#date-fmt').value = i; $('#date-text').value = FMTS[i](now);
-}
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], two = n => String(n).padStart(2, '0');
+const FMTS = [d => `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, d => `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, d => `${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`, d => `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()}`, d => `${two(d.getMonth() + 1)}/${two(d.getDate())}/${d.getFullYear()}`, d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`];
+function fillDates() { const now = new Date(), i = +($('#date-fmt').value || 0); $('#date-fmt').innerHTML = FMTS.map((f, k) => `<option value="${k}">${f(now)}</option>`).join(''); $('#date-fmt').value = i; $('#date-text').value = FMTS[i](now); }
 $('#date-fmt').addEventListener('change', () => $('#date-text').value = FMTS[+$('#date-fmt').value](new Date()));
-
-const meas = document.createElement('canvas').getContext('2d');
-function addMark(m) {
-  m.id = ++seq;
-  m.x = Math.min(Math.max(0, m.x), 1 - m.w); m.y = Math.min(Math.max(0, m.y), 1 - m.h);
-  ed.marks.push(m); ed.sel = m.id; drawEd();
-}
-$('#add-sig').addEventListener('click', () => {
-  const s = inked && trimPad();
-  if (!s) return edSay(mode === 'type' ? 'Type your name first.' : 'Draw your signature in the box first.', true);
-  let w = .32, h = w * ed.a / s.a;
-  if (h > .2) { h = .2; w = h * s.a / ed.a; }
-  addMark({ k: 'sig', src: s.src, x: .58, y: .8, w, h });
-  edSay('Signature added. Drag it into place.');
-});
+function addMark(m) { m.id = ++seq; m.x = Math.min(Math.max(0, m.x), 1 - m.w); m.y = Math.min(Math.max(0, m.y), 1 - m.h); ed.marks.push(m); ed.sel = m.id; drawEd(); }
+function addPic(s, w0, label) { let w = w0, h = w * ed.a / s.a; if (h > .25) { h = .25; w = h * s.a / ed.a; } addMark({ k: 'img', src: s.src, x: .55, y: .72, w, h }); edSay(`${label} added — drag it into place.`); }
+$('#add-sig').addEventListener('click', () => { const s = inked && trimPad(); if (!s) return edSay(mode === 'type' ? 'Type your name first.' : 'Draw your signature in the box first.', true); addPic(s, .32, 'Signature'); });
+$('#img-in').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !ed) return; try { addPic(await toPng(f, 1600), .4, 'Image'); } catch { edSay('That image couldn’t be read.', true); } });
+$('#add-rect').addEventListener('click', () => { addMark({ k: 'rect', color: '#ffffff', x: .3, y: .45, w: .4, h: .05 }); edSay('Whiteout added — drag and resize it over what you want to hide.'); });
 function addText(text, label) {
   text = text.trim(); if (!text) return edSay(`Enter the ${label} first.`, true);
   const h = .026; meas.font = '100px Helvetica, Arial, sans-serif';
   const w = meas.measureText(text).width / 100 * .78 * h / ed.a * 1.12;
-  addMark({ k: 'txt', text, color: $('#ink').value, x: .58, y: .74, w: Math.min(w, .95), h: w > .95 ? h * .95 / w : h });
-  edSay(`${label[0].toUpperCase() + label.slice(1)} added. Drag it into place.`);
+  addMark({ k: 'txt', text, color: $('#ink').value, x: .55, y: .68, w: Math.min(w, .95), h: w > .95 ? h * .95 / w : h });
+  edSay(`${label[0].toUpperCase() + label.slice(1)} added — drag it into place.`);
 }
 $('#add-date').addEventListener('click', () => addText($('#date-text').value, 'date'));
 $('#add-text').addEventListener('click', () => addText($('#free-text').value, 'text'));
 function delMark() { if (!ed?.sel) return; ed.marks = ed.marks.filter(m => m.id !== ed.sel); ed.sel = null; drawEd(); }
 $('#del-mark').addEventListener('click', delMark);
-
-function drawEd() {
-  $('#ed-ov').innerHTML = marksHTML(ed.marks, true);
-  $('#del-mark').disabled = !ed.sel;
-}
+function drawEd() { $('#ed-ov').innerHTML = marksHTML(ed.marks, true); $('#del-mark').disabled = !ed.sel; }
 async function openEd(u) {
   const p = pages.find(p => p.u === u); if (!p) return;
-  const n = pages.indexOf(p) + 1;
-  ed = { u, marks: clone(p.marks), sel: null, a: .707, start: JSON.stringify(p.marks) };
-  openTab(null);
-  $('#ed-t').textContent = `Sign & date · page ${n}`;
+  ed = { u, marks: clone(p.marks), sel: null, a: p.pw / p.ph, start: JSON.stringify(p.marks) };
+  $('#ed-t').textContent = `${tool === 'sign' ? 'Sign' : 'Edit'} page ${pages.indexOf(p) + 1}`;
   $('#ed').hidden = false; document.body.style.overflow = 'hidden';
-  $('#ed-img').removeAttribute('src'); fillDates(); drawEd(); edSay('Loading page…');
-  $('#ed-done').focus();
+  $('#ed-img').removeAttribute('src'); fillDates(); drawEd(); edSay('Loading page…'); $('#ed-done').focus();
   try {
-    const js = await pdfjsLib.getDocument({ data: await build([{ ...p, marks: [] }]) }).promise;
-    const v1 = (await js.getPage(1)).getViewport({ scale: 1 });
+    const js = await pdfjsLib.getDocument({ data: await build([{ ...p, marks: [] }]) }).promise, pg = await js.getPage(1), v1 = pg.getViewport({ scale: 1 });
     ed.a = v1.width / v1.height; $('#ed-page').style.setProperty('--a', ed.a);
-    const c = await renderPage(js, 1, Math.min(3, 1500 / v1.width));
+    const c = await renderPage(pg, Math.min(3, 1500 / v1.width));
     if (ed?.u === u) $('#ed-img').src = c.toDataURL('image/jpeg', .9);
     js.destroy();
-    edSay(ed.marks.length ? 'Drag items to adjust them.' : 'Draw or type a signature, then add it to the page.');
+    edSay(ed.marks.length ? 'Drag items to adjust them.' : tool === 'sign' ? 'Draw or type your signature, then add it.' : 'Add text, an image or a whiteout box.');
   } catch (e) { edSay('This page couldn’t be shown: ' + e.message, true); }
 }
 function closeEd(keep) {
-  if (!ed) return;
-  const p = pages.find(p => p.u === ed.u);
-  if (keep && p && JSON.stringify(ed.marks) !== ed.start) { snap(); p.marks = ed.marks; say(`Page ${pages.indexOf(p) + 1} updated. Signatures and text go into your download.`); }
-  ed = null; $('#ed').hidden = true; document.body.style.overflow = ''; render();
+  if (!ed) return; const p = pages.find(p => p.u === ed.u);
+  if (keep && p && JSON.stringify(ed.marks) !== ed.start) { snap(); p.marks = ed.marks; }
+  ed = null; $('#ed').hidden = true; document.body.style.overflow = ''; draw();
 }
-$('#ed-done').addEventListener('click', () => closeEd(true));
-$('#ed-cancel').addEventListener('click', () => closeEd(false));
+$('#ed-done').addEventListener('click', () => closeEd(true)); $('#ed-cancel').addEventListener('click', () => closeEd(false));
 function edKey(e) {
   if (e.key === 'Escape') { e.preventDefault(); return closeEd(true); }
   if (e.target.closest('input,select,textarea')) return;
   const m = ed.marks.find(m => m.id === ed.sel); if (!m) return;
   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); delMark(); }
-  const step = e.shiftKey ? .02 : .004, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-  if (dir) { e.preventDefault(); m.x = Math.min(Math.max(0, m.x + dir[0] * step), 1 - m.w); m.y = Math.min(Math.max(0, m.y + dir[1] * step * ed.a), 1 - m.h); drawEd(); }
+  const st = e.shiftKey ? .02 : .004, dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (dir) { e.preventDefault(); m.x = Math.min(Math.max(0, m.x + dir[0] * st), 1 - m.w); m.y = Math.min(Math.max(0, m.y + dir[1] * st * ed.a), 1 - m.h); drawEd(); }
 }
-let drag = null;
-const ov = $('#ed-ov');
+let drag = null; const ov = $('#ed-ov');
 ov.addEventListener('pointerdown', e => {
-  const el = e.target.closest('.mk');
-  if (!el) { ed.sel = null; drawEd(); return; }
-  e.preventDefault();
-  const m = ed.marks.find(m => m.id === +el.dataset.id); ed.sel = m.id;
-  const r = ov.getBoundingClientRect();
-  drag = { m, rs: e.target.classList.contains('hd'), px: e.clientX, py: e.clientY, x: m.x, y: m.y, w: m.w, h: m.h, W: r.width, H: r.height };
+  const el = e.target.closest('.mk'); if (!el) { ed.sel = null; drawEd(); return; }
+  e.preventDefault(); const m = ed.marks.find(m => m.id === +el.dataset.id); ed.sel = m.id; const r = ov.getBoundingClientRect();
+  drag = { m, rs: e.target.classList.contains('hd'), free: m.k === 'rect', px: e.clientX, py: e.clientY, x: m.x, y: m.y, w: m.w, h: m.h, W: r.width, H: r.height };
   ov.setPointerCapture(e.pointerId); drawEd();
 });
 ov.addEventListener('pointermove', e => {
-  if (!drag) return;
-  const { m } = drag, dx = (e.clientX - drag.px) / drag.W, dy = (e.clientY - drag.py) / drag.H;
-  if (drag.rs) {
-    const k = Math.max(.03 / drag.w, Math.min((drag.w + dx) / drag.w, (1 - drag.x) / drag.w, (1 - drag.y) / drag.h));
-    m.w = drag.w * k; m.h = drag.h * k;
-  } else { m.x = Math.min(Math.max(0, drag.x + dx), 1 - m.w); m.y = Math.min(Math.max(0, drag.y + dy), 1 - m.h); }
-  const el = ov.querySelector(`[data-id="${m.id}"]`);
-  Object.assign(el.style, { left: m.x * 100 + '%', top: m.y * 100 + '%', width: m.w * 100 + '%', height: m.h * 100 + '%' });
+  if (!drag) return; const { m } = drag, dx = (e.clientX - drag.px) / drag.W, dy = (e.clientY - drag.py) / drag.H;
+  if (drag.rs && drag.free) { m.w = Math.min(Math.max(.01, drag.w + dx), 1 - m.x); m.h = Math.min(Math.max(.006, drag.h + dy), 1 - m.y); }
+  else if (drag.rs) { const k = Math.max(.03 / drag.w, Math.min((drag.w + dx) / drag.w, (1 - drag.x) / drag.w, (1 - drag.y) / drag.h)); m.w = drag.w * k; m.h = drag.h * k; }
+  else { m.x = Math.min(Math.max(0, drag.x + dx), 1 - m.w); m.y = Math.min(Math.max(0, drag.y + dy), 1 - m.h); }
+  const el = ov.querySelector(`[data-id="${m.id}"]`); Object.assign(el.style, { left: m.x * 100 + '%', top: m.y * 100 + '%', width: m.w * 100 + '%', height: m.h * 100 + '%' });
   const sp = el.querySelector('span'); if (sp) sp.style.fontSize = m.h * 78 + 'cqh';
 });
 for (const ev of ['pointerup', 'pointercancel']) ov.addEventListener(ev, () => drag = null);
 
-$('#sample').addEventListener('click', async () => {
+/* ---------- samples ---------- */
+async function samplePdf(name, n, from = 0) {
   const d = await PDFDocument.create(), f = await d.embedFont(StandardFonts.HelveticaBold), g = await d.embedFont(StandardFonts.Helvetica);
-  const cols = [[.89, 0, .17], [.04, .36, 1], [1, .7, 0], [0, .63, .35], [.1, .1, .1]];
-  cols.forEach((c, i) => {
-    const p = d.addPage(A4);
-    p.drawRectangle({ x: 0, y: A4[1] - 260, width: A4[0], height: 260, color: rgb(...c) });
-    p.drawText(String(i + 1), { x: 48, y: A4[1] - 210, size: 160, font: f, color: rgb(1, 1, 1) });
-    p.drawText(`Sample page ${i + 1}`, { x: 48, y: A4[1] - 320, size: 30, font: f, color: rgb(.1, .1, .1) });
-    p.drawText('Generated in your browser to try the editor.', { x: 48, y: A4[1] - 352, size: 14, font: g, color: rgb(.35, .35, .35) });
+  const cols = [[.9, .28, .18], [.11, .3, .85], [.88, .54, 0], [.09, .64, .29], [.82, .15, .44], [.1, .1, .1]];
+  for (let i = 0; i < n; i++) {
+    const p = d.addPage(A4), c = cols[(i + from) % cols.length];
+    p.drawRectangle({ x: 0, y: A4[1] - 250, width: A4[0], height: 250, color: rgb(...c) });
+    p.drawText(String(i + 1 + from), { x: 48, y: A4[1] - 200, size: 150, font: f, color: rgb(1, 1, 1) });
+    p.drawText(`${name.replace(/\.pdf$/, '')} · page ${i + 1}`, { x: 48, y: A4[1] - 310, size: 26, font: f, color: rgb(.1, .1, .1) });
+    for (let l = 0; l < 9; l++) p.drawRectangle({ x: 48, y: A4[1] - 360 - l * 22, width: 499 - (l % 3) * 70, height: 8, color: rgb(.86, .87, .9) });
     p.drawLine({ start: { x: 330, y: 120 }, end: { x: 547, y: 120 }, thickness: 1, color: rgb(.3, .3, .3) });
     p.drawText('Signature', { x: 330, y: 104, size: 11, font: g, color: rgb(.35, .35, .35) });
-  });
-  const b = await d.save();
-  addFiles([new File([b], 'sample.pdf', { type: 'application/pdf' })]);
+  }
+  return new File([await d.save()], name, { type: 'application/pdf' });
+}
+async function sampleImg(name, hue) {
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 800; const x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, 800); gr.addColorStop(0, `hsl(${hue} 70% 72%)`); gr.addColorStop(1, `hsl(${hue + 30} 60% 92%)`); x.fillStyle = gr; x.fillRect(0, 0, 1200, 800);
+  x.fillStyle = `hsl(${hue} 50% 35%)`; x.beginPath(); x.moveTo(0, 800); x.lineTo(380, 380); x.lineTo(620, 620); x.lineTo(860, 300); x.lineTo(1200, 800); x.fill();
+  x.fillStyle = '#fff6d0'; x.beginPath(); x.arc(960, 170, 80, 0, 7); x.fill();
+  return new File([await new Promise(r => c.toBlob(r, 'image/jpeg', .9))], name, { type: 'image/jpeg' });
+}
+$('#sample').addEventListener('click', async () => {
+  const t = T[tool];
+  if (t.acc === 'img') return addFiles([await sampleImg('mountains.jpg', 200), await sampleImg('desert.jpg', 25), await sampleImg('forest.jpg', 120)]);
+  if (tool === 'compress') {
+    const d = await PDFDocument.create();
+    for (const [k, h] of [200, 25, 120].entries()) {
+      const c = document.createElement('canvas'); c.width = 2000; c.height = 2800; const x = c.getContext('2d');
+      const im = await loadImg(URL.createObjectURL(await sampleImg('x.jpg', h))); x.fillStyle = '#fff'; x.fillRect(0, 0, 2000, 2800); x.drawImage(im, 0, 0, 2000, 1400);
+      for (let i = 0; i < 60000; i++) { x.fillStyle = `hsl(${h + Math.random() * 40} 40% ${50 + Math.random() * 40}%)`; x.fillRect(Math.random() * 2000, 1450 + Math.random() * 1300, 6, 6); }
+      const pg = d.addPage(A4), png = await d.embedPng(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer());
+      pg.drawImage(png, { x: 0, y: 0, width: A4[0], height: A4[1] });
+    }
+    return addFiles([new File([await d.save()], 'scanned-photos.pdf', { type: 'application/pdf' })]);
+  }
+  if (t.view === 'files') return addFiles([await samplePdf('report.pdf', 3), await samplePdf('appendix.pdf', 2, 3)]);
+  addFiles([await samplePdf('sample.pdf', 6)]);
 });
 
-render();
+drawHome();
+route();
 downloads();
 }
 </script>
